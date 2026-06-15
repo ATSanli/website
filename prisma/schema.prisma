@@ -1,0 +1,86 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// User/Admin model
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  passwordHash String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+// Appointment/Consultation Request
+model AppointmentRequest {
+  id               String   @id @default(cuid())
+  firstName        String
+  lastName         String
+  phone            String
+  email            String   @db.VarChar(255)
+  streetAddress    String
+  city             String
+  zipCode          String
+  preferredDate    DateTime
+  preferredTime    String
+  productInterest  String
+  notes            String?  @db.Text
+  internalNote     String?  @db.Text
+  status           String   @default("New")
+  source           String   @default("website")
+  
+  // UTM/Tracking parameters
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  gclid            String?
+  fbclid           String?
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Gallery Images
+model GalleryImage {
+  id                  String   @id @default(cuid())
+  title               String
+  category            String
+  imageUrl            String
+  cloudinaryPublicId  String?
+  alt                 String?
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([category])
+  @@index([isActive])
+}
+
+// Site Settings
+model SiteSetting {
+  id               String   @id @default(cuid())
+  businessName     String
+  phone            String
+  email            String
+  address          String?
+  serviceArea      String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([businessName])
+}
