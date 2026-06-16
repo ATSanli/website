@@ -1,5 +1,4 @@
 import Hero from '@/components/site/Hero';
-import AppointmentForm from '@/components/site/AppointmentForm';
 import TrustBar from '@/components/site/TrustBar';
 import ProductCategories from '@/components/site/ProductCategories';
 import WhyChooseUs from '@/components/site/WhyChooseUs';
@@ -9,34 +8,33 @@ import Testimonials from '@/components/site/Testimonials';
 import ServiceAreas from '@/components/site/ServiceAreas';
 import FAQSection from '@/components/site/FAQSection';
 import FinalCTA from '@/components/site/FinalCTA';
+import CurtainShowcase from '@/components/site/CurtainShowcase';
 
 export default function Home() {
   return (
     <>
-      {/* Hero Section */}
+      {/* Hero Section - includes the main quote form */}
       <Hero />
 
-      {/* Trust Bar */}
-      <TrustBar />
+      {/* scroll effect products*/ }
+      <CurtainShowcase />
 
-      {/* Appointment Form Section */}
-      <section id="appointment" className="section bg-background">
-        <div className="container-sm">
-          <AppointmentForm variant="full" />
-        </div>
+
+      {/* Trust Bar - extra top padding allows hero form to overlap beautifully */}
+      <section className="relative z-0 bg-white pt-10 lg:pt-10">
+        <TrustBar />
       </section>
 
-      {/* Product Categories */}
-      <ProductCategories />
+      {/* Beautiful Curtains Showcase */}
+      <GalleryPreview />
+
+
 
       {/* Why Choose Us */}
       <WhyChooseUs />
 
       {/* How It Works */}
       <HowItWorks />
-
-      {/* Gallery Preview */}
-      <GalleryPreview />
 
       {/* Testimonials */}
       <Testimonials />

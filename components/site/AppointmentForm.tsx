@@ -28,11 +28,16 @@ const productInterests = [
 ];
 
 interface AppointmentFormProps {
-  variant?: 'full' | 'mini';
+  variant?: 'full' | 'mini' | 'hero' | 'compact';
   onSuccess?: () => void;
+  submitLabel?: string;
 }
 
-export default function AppointmentForm({ variant = 'full', onSuccess }: AppointmentFormProps) {
+export default function AppointmentForm({
+  variant = 'full',
+  onSuccess,
+  submitLabel,
+}: AppointmentFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +52,6 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
   });
 
   const onSubmit = async (data: AppointmentFormData) => {
-    // Check honeypot
     if (data.honeypot) {
       setSubmitted(true);
       return;
@@ -67,7 +71,6 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
         throw new Error('Failed to submit appointment');
       }
 
-      // Track event
       trackConsultationRequest({
         firstName: data.firstName,
         productInterest: data.productInterest,
@@ -85,75 +88,166 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
 
   if (submitted) {
     return (
-      <div className="text-center py-12">
-        <div className="text-6xl mb-4">✅</div>
-        <h3 className="text-3xl font-bold text-primary mb-3">Thank You!</h3>
-        <p className="text-muted text-lg mb-4 max-w-md">
-          Your consultation request has been received. Our team will contact you soon to confirm your appointment.
-        </p>
-        <p className="text-sm text-muted">
-          We typically respond within 24 business hours.
+      <div className="py-8 text-center">
+        <div className="mb-3 text-4xl">✅</div>
+        <h3 className="mb-2 font-serif text-2xl font-bold text-[#082A55]">Thank You!</h3>
+        <p className="mx-auto max-w-sm text-sm leading-6 text-[#64748B]">
+          Your consultation request has been received. Our team will contact you soon.
         </p>
       </div>
     );
   }
 
-  if (variant === 'mini') {
+  const isCompact = variant === 'mini' || variant === 'hero' || variant === 'compact';
+
+  if (isCompact) {
+    const inputClass =
+      'h-9 w-full rounded-lg border border-[#E6E1D8] bg-white px-3 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10';
+
+    const selectClass =
+      'h-9 w-full rounded-lg border border-[#E6E1D8] bg-white px-3 text-xs text-[#0F172A] outline-none transition focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10';
+
+    const textareaClass =
+      'min-h-[54px] w-full resize-none rounded-lg border border-[#E6E1D8] bg-white px-3 py-2 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10';
+
+    const errorClass = 'mt-1 text-[10px] leading-none text-red-600';
+
     return (
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Input
-            {...register('firstName')}
-            placeholder="First Name"
-            error={errors.firstName?.message}
-          />
-          <Input
-            {...register('lastName')}
-            placeholder="Last Name"
-            error={errors.lastName?.message}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-2.5">
+        {error && (
+          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            {error}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div>
+            <input {...register('firstName')} placeholder="First Name" className={inputClass} />
+            {errors.firstName?.message && <p className={errorClass}>{errors.firstName.message}</p>}
+          </div>
+
+          <div>
+            <input {...register('lastName')} placeholder="Last Name" className={inputClass} />
+            {errors.lastName?.message && <p className={errorClass}>{errors.lastName.message}</p>}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div>
+            <input {...register('phone')} type="tel" placeholder="Phone" className={inputClass} />
+            {errors.phone?.message && <p className={errorClass}>{errors.phone.message}</p>}
+          </div>
+
+          <div>
+            <input {...register('email')} type="email" placeholder="Email" className={inputClass} />
+            {errors.email?.message && <p className={errorClass}>{errors.email.message}</p>}
+          </div>
+        </div>
+
+        <div>
+          <input {...register('streetAddress')} placeholder="Street Address" className={inputClass} />
+          {errors.streetAddress?.message && (
+            <p className={errorClass}>{errors.streetAddress.message}</p>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div>
+            <input {...register('city')} placeholder="City" className={inputClass} />
+            {errors.city?.message && <p className={errorClass}>{errors.city.message}</p>}
+          </div>
+
+          <div>
+            <input {...register('zipCode')} placeholder="ZIP" className={inputClass} />
+            {errors.zipCode?.message && <p className={errorClass}>{errors.zipCode.message}</p>}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div>
+            <input {...register('preferredDate')} type="date" className={inputClass} />
+            {errors.preferredDate?.message && (
+              <p className={errorClass}>{errors.preferredDate.message}</p>
+            )}
+          </div>
+
+          <div>
+            <select {...register('preferredTime')} className={selectClass} defaultValue="">
+              <option value="" disabled>
+                Preferred Time
+              </option>
+              {appointmentTimes.map((time) => (
+                <option key={time.value} value={time.value}>
+                  {time.label}
+                </option>
+              ))}
+            </select>
+            {errors.preferredTime?.message && (
+              <p className={errorClass}>{errors.preferredTime.message}</p>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <select {...register('productInterest')} className={selectClass} defaultValue="">
+            <option value="" disabled>
+              Product Interest
+            </option>
+            {productInterests.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+          {errors.productInterest?.message && (
+            <p className={errorClass}>{errors.productInterest.message}</p>
+          )}
+        </div>
+
+        <div>
+          <textarea
+            {...register('notes')}
+            placeholder="Notes (optional)"
+            rows={2}
+            className={textareaClass}
           />
         </div>
-        <Input
-          {...register('phone')}
-          type="tel"
-          placeholder="Phone Number"
-          error={errors.phone?.message}
+
+        <input
+          {...register('honeypot')}
+          type="text"
+          className="hidden"
+          tabIndex={-1}
+          autoComplete="off"
         />
-        <Input
-          {...register('email')}
-          type="email"
-          placeholder="Email"
-          error={errors.email?.message}
-        />
-        <Button
-          fullWidth
-          size="lg"
-          onClick={handleSubmit(onSubmit)}
-          loading={isLoading}
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="mt-1 h-10 w-full rounded-lg bg-[#082A55] px-4 text-xs font-bold uppercase tracking-[0.08em] text-white shadow-lg shadow-[#082A55]/20 transition hover:bg-[#041B38] disabled:cursor-not-allowed disabled:opacity-70"
         >
-          Request Appointment
-        </Button>
-      </div>
+          {isLoading ? 'Sending...' : typeof submitLabel === 'string' ? submitLabel : 'Request Free Quote'}
+        </button>
+      </form>
     );
   }
 
   return (
     <Card elevated>
       <div className="p-8">
-        <h3 className="text-3xl font-bold text-primary mb-2">Book Your Free Consultation</h3>
-        <p className="text-muted mb-8">
+        <h3 className="mb-2 text-3xl font-bold text-primary">Book Your Free Consultation</h3>
+        <p className="mb-8 text-muted">
           Tell us about your project and choose your preferred appointment date.
         </p>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-600">
+          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-600">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-          {/* Name Fields */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Input
               {...register('firstName')}
               label="First Name"
@@ -168,8 +262,7 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
             />
           </div>
 
-          {/* Contact Fields */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Input
               {...register('phone')}
               label="Phone Number"
@@ -186,7 +279,6 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
             />
           </div>
 
-          {/* Address Fields */}
           <Input
             {...register('streetAddress')}
             label="Street Address"
@@ -194,7 +286,7 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
             error={errors.streetAddress?.message}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Input
               {...register('city')}
               label="City / Neighborhood"
@@ -209,8 +301,7 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
             />
           </div>
 
-          {/* Preferences */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Input
               {...register('preferredDate')}
               label="Preferred Date"
@@ -225,7 +316,6 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
             />
           </div>
 
-          {/* Product Interest */}
           <Select
             {...register('productInterest')}
             label="What are you interested in?"
@@ -233,7 +323,6 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
             error={errors.productInterest?.message}
           />
 
-          {/* Notes */}
           <Textarea
             {...register('notes')}
             label="Additional Notes (Optional)"
@@ -241,23 +330,16 @@ export default function AppointmentForm({ variant = 'full', onSuccess }: Appoint
             rows={4}
           />
 
-          {/* Honeypot */}
           <input
             {...register('honeypot')}
             type="text"
-            style={{ display: 'none' }}
+            className="hidden"
             tabIndex={-1}
             autoComplete="off"
           />
 
-          {/* Submit */}
-          <Button
-            type="submit"
-            fullWidth
-            size="lg"
-            loading={isLoading}
-          >
-            Request Appointment
+          <Button type="submit" fullWidth size="lg" loading={isLoading}>
+            {typeof submitLabel === 'string' ? submitLabel : 'Request Appointment'}
           </Button>
         </form>
       </div>

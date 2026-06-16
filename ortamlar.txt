@@ -1,0 +1,7 @@
+VERCEL
+GİTHUB
+CLOUDNARY
+
+NEON
+npx prisma migrate deploy
+npx prisma db push

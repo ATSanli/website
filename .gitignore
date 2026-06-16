@@ -11,6 +11,7 @@
 !.yarn/versions
 
 .README.MD
+.ortamlar
 
 # testing
 /coverage

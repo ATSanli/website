@@ -2,6 +2,7 @@
 
 import { siteConfig } from '@/lib/config';
 import Button from '@/components/ui/Button';
+import AppointmentForm from '@/components/site/AppointmentForm';
 
 export default function Hero() {
   const handlePhoneClick = (e: React.MouseEvent) => {
@@ -9,93 +10,114 @@ export default function Hero() {
     window.location.href = `tel:${siteConfig.phone}`;
   };
 
+  const scrollToAppointment = () => {
+    const el = document.getElementById('appointment');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   return (
     <section
       id="home"
-      className="section overflow-hidden bg-gradient-to-br from-background via-white to-background"
+      className="relative overflow-visible bg-[radial-gradient(circle_at_20%_20%,rgba(201,154,62,0.13),transparent_28%),linear-gradient(135deg,#fbf7ef_0%,#ffffff_45%,#f7f2ea_100%)] pt-14 pb-16 lg:pt-20 lg:pb-8"
     >
-      <div className="container-max">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Left Content */}
-          <div className="order-2 lg:order-1">
-            <h1 className="text-primary mb-4 leading-tight">
-              Custom Window Treatments For Chicago Homes
-            </h1>
+      {/* soft premium background details */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute left-[-8rem] top-20 h-72 w-72 rounded-full bg-[#C99A3E]/10 blur-3xl" />
+        <div className="absolute right-[-10rem] top-10 h-96 w-96 rounded-full bg-[#082A55]/10 blur-3xl" />
+        <div className="absolute bottom-[-8rem] left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
+      </div>
 
-            <p className="text-lg text-muted mb-6 max-w-lg">
-              Book a free in-home consultation for premium blinds, shades, curtains, drapery,
-              and motorized window treatments. Custom measurements and professional installation.
+      <div className="container-max relative z-10">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 xl:gap-20">
+          {/* Left Content */}
+          <div className="max-w-2xl pt-2 lg:pt-8">
+            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-[#0b4ea2]">
+              Premium Window Solutions
             </p>
 
-            {/* Trust Points */}
-            <div className="space-y-3 mb-8">
-              <div className="flex items-start space-x-3">
-                <span className="text-accent text-xl">✓</span>
-                <span className="text-text font-medium">Free In-Home Consultation</span>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="text-accent text-xl">✓</span>
-                <span className="text-text font-medium">Custom Measurements</span>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="text-accent text-xl">✓</span>
-                <span className="text-text font-medium">Professional Installation</span>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="text-accent text-xl">✓</span>
-                <span className="text-text font-medium">Local Chicago Service</span>
-              </div>
+            <h1 className="mb-6 font-serif text-4xl font-bold leading-[0.95] tracking-[-0.03em] text-[#082A55] sm:text-5xl md:text-6xl lg:text-7xl">
+              Custom Blinds,
+              <br />
+              Shades & Curtains
+              <br />
+              in Chicago
+            </h1>
+
+            <p className="mb-7 max-w-xl text-base leading-8 text-[#24364f] sm:text-lg">
+              Free in-home consultation, custom measurements, and professional
+              installation for a perfect fit and timeless style.
+            </p>
+
+            <div className="mb-9 grid gap-3">
+              {[
+                'Made to Measure',
+                'Fast & Professional Installation',
+                'Local Chicago Service',
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#082A55] text-xs font-bold text-white shadow-sm">
+                    ✓
+                  </span>
+                  <span className="font-semibold text-[#082A55]">{item}</span>
+                </div>
+              ))}
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button
-                size="lg"
-                onClick={() => {
-                  const element = document.getElementById('appointment');
-                  element?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button size="lg" onClick={scrollToAppointment}>
                 {siteConfig.primaryCTA}
               </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={handlePhoneClick}
-              >
+
+              <Button variant="outline" size="lg" onClick={handlePhoneClick}>
                 📞 {siteConfig.secondaryCTA}
               </Button>
             </div>
 
-            {/* Small CTA */}
-            <p className="text-sm text-muted mt-6">
-              💬 Quick Response | No Obligation | 100% Free Consultation
-            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-[#475569]">
+              <span>🛡 No obligation</span>
+              <span>◆ 100% Free</span>
+              <span>⚡ Quick response</span>
+            </div>
           </div>
 
-          {/* Right Hero Image */}
-          <div className="order-1 lg:order-2">
-            <div className="relative h-96 lg:h-full min-h-96 bg-gradient-to-br from-primary to-dark rounded-2xl overflow-hidden shadow-2xl">
-              {/* Placeholder for hero image */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <img
-                  src="https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=600&h=600&fit=crop"
-                  alt="Premium window treatments in Chicago home"
-                  className="w-full h-full object-cover"
-                />
+          {/* Right Form */}
+          <div
+            id="appointment"
+            className="relative z-30 mx-auto w-full max-w-xl lg:translate-y-20 xl:translate-y-28"
+          >
+            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-[#082A55]/10 blur-2xl" />
+
+            <div className="overflow-hidden rounded-[1.65rem] border border-[#082A55]/20 bg-white shadow-[0_35px_90px_rgba(4,27,56,0.22)]">
+              <div className="bg-gradient-to-br from-[#082A55] via-[#062347] to-[#041B38] px-6 py-6 text-center text-white sm:px-8">
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[#C99A3E]">
+                  Free In-Home Consultation
+                </p>
+
+                <h2 className="font-serif text-2xl font-bold leading-none tracking-[-0.02em] sm:text-3xl text-white/80">
+                  Get Free Window
+                  <br />
+                  Treatment Quote
+                </h2>
+
+                <div className="mx-auto mt-4 h-px w-16 bg-[#FFFFFF]" />
+
+                <p className="mt-3 text-sm text-white/80">
+                  No obligation. 100% Free.
+                </p>
               </div>
 
-              {/* Overlay with gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
-
-              {/* Badge */}
-              <div className="absolute bottom-6 left-6 bg-white text-primary px-4 py-2 rounded-full font-semibold shadow-lg">
-                ⭐ Trusted by 1000+ Families
+              <div className="bg-white p-3.5 sm:p-4">
+                <AppointmentForm variant="mini" submitLabel="Request Free Quote" />
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Bottom fade into next section */}
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#F7F2EA]/80" />
     </section>
+
+    
   );
 }

@@ -12,7 +12,7 @@ async function main() {
     await client.query(
       'INSERT INTO "User" (id,name,email,"passwordHash",role,"createdAt","updatedAt") VALUES ($1,$2,$3,$4,$5,now(),now()) ON CONFLICT (email) DO NOTHING',
       [id, 'Admin', 'admin@eblindstore.com', pwd, 'admin']
-    );
+    ); 
 
     const settingId = require('crypto').randomUUID();
     await client.query(
