@@ -28,8 +28,6 @@ export default function Home() {
       {/* Beautiful Curtains Showcase */}
       <GalleryPreview />
 
-
-
       {/* Why Choose Us */}
       <WhyChooseUs />
 

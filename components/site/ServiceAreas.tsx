@@ -60,83 +60,91 @@ export default function ServiceAreas() {
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
           {/* Left Visual / Map Card */}
           <div className="relative overflow-hidden rounded-[2rem] border border-[#E6E1D8] bg-white shadow-[0_28px_80px_rgba(4,27,56,0.12)]">
-            <div className="relative min-h-[460px] p-6 sm:p-8">
+            <div className="relative min-h-[620px] p-6 sm:p-8 lg:min-h-[560px]">
               {/* Map style background */}
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(201,154,62,0.18),transparent_28%),linear-gradient(135deg,#ffffff_0%,#f7f2ea_48%,#edf3f8_100%)]" />
 
               {/* Decorative street lines */}
-              <div className="absolute inset-0 opacity-35">
-                <div className="absolute left-10 top-20 h-[2px] w-[85%] rotate-[-12deg] bg-[#082A55]/20" />
-                <div className="absolute left-4 top-48 h-[2px] w-[92%] rotate-[9deg] bg-[#082A55]/20" />
-                <div className="absolute left-16 bottom-28 h-[2px] w-[80%] rotate-[-6deg] bg-[#082A55]/20" />
-                <div className="absolute left-24 top-10 h-[88%] w-[2px] rotate-[8deg] bg-[#082A55]/15" />
-                <div className="absolute right-28 top-12 h-[82%] w-[2px] rotate-[-10deg] bg-[#082A55]/15" />
+              <div className="pointer-events-none absolute inset-0 opacity-30">
+                <div className="absolute left-10 top-24 h-[2px] w-[85%] rotate-[-12deg] bg-[#082A55]/20" />
+                <div className="absolute left-4 top-64 h-[2px] w-[92%] rotate-[9deg] bg-[#082A55]/20" />
+                <div className="absolute left-16 bottom-36 h-[2px] w-[80%] rotate-[-6deg] bg-[#082A55]/20" />
+                <div className="absolute left-24 top-12 h-[82%] w-[2px] rotate-[8deg] bg-[#082A55]/15" />
+                <div className="absolute right-28 top-14 h-[76%] w-[2px] rotate-[-10deg] bg-[#082A55]/15" />
               </div>
 
-              <div className="relative z-10">
-                <div className="mb-6 inline-flex rounded-full border border-[#E6E1D8] bg-white/80 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#082A55] shadow-sm backdrop-blur">
-                  Chicago Area Coverage
+              <div className="relative z-10 flex min-h-[560px] flex-col lg:min-h-[500px]">
+                {/* Top content */}
+                <div>
+                  <div className="mb-5 inline-flex rounded-full border border-[#E6E1D8] bg-white/85 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#082A55] shadow-sm backdrop-blur">
+                    Chicago Area Coverage
+                  </div>
+
+                  <h3 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#082A55] sm:text-4xl">
+                    Local Service.
+                    <br />
+                    Custom Fit.
+                    <br />
+                    Premium Results.
+                  </h3>
+
+                  <p className="mt-4 max-w-md text-sm leading-7 text-[#64748B]">
+                    From downtown condos to suburban homes, our team helps homeowners
+                    choose the right blinds, shades, curtains, and drapery for every room.
+                  </p>
                 </div>
 
-                <h3 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#082A55] sm:text-4xl">
-                  Local Service.
-                  <br />
-                  Custom Fit.
-                  <br />
-                  Premium Results.
-                </h3>
-
-                <p className="mt-4 max-w-md text-sm leading-7 text-[#64748B]">
-                  From downtown condos to suburban homes, our team helps homeowners
-                  choose the right blinds, shades, curtains, and drapery for every room.
-                </p>
-              </div>
-
-              {/* Floating location pins */}
-              <div className="absolute left-[18%] top-[48%] z-20">
-                <LocationPin label="Chicago" active />
-              </div>
-
-              <div className="absolute right-[18%] top-[38%] z-20">
-                <LocationPin label="Evanston" />
-              </div>
-
-              <div className="absolute right-[20%] bottom-[26%] z-20">
-                <LocationPin label="Oak Brook" />
-              </div>
-
-              <div className="absolute left-[28%] bottom-[18%] z-20">
-                <LocationPin label="Naperville" />
-              </div>
-
-              {/* Bottom stats */}
-              <div className="absolute bottom-6 left-6 right-6 rounded-[1.4rem] border border-white/70 bg-white/90 p-5 shadow-[0_18px_45px_rgba(4,27,56,0.14)] backdrop-blur">
-                <div className="grid grid-cols-3 gap-4 text-center">
-                  <div>
-                    <p className="font-serif text-3xl font-bold text-[#082A55]">
-                      20+
-                    </p>
-                    <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
-                      Areas
-                    </p>
+                {/* Map / pins area */}
+                <div className="relative mt-8 min-h-[190px] flex-1 rounded-[1.5rem] border border-white/60 bg-white/35 shadow-inner backdrop-blur-sm sm:min-h-[220px]">
+                  <div className="absolute left-[18%] top-[42%] z-20">
+                    <LocationPin label="Chicago" active />
                   </div>
 
-                  <div className="border-x border-[#E6E1D8]">
-                    <p className="font-serif text-3xl font-bold text-[#082A55]">
-                      Free
-                    </p>
-                    <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
-                      Visit
-                    </p>
+                  <div className="absolute right-[16%] top-[22%] z-20">
+                    <LocationPin label="Evanston" />
                   </div>
 
-                  <div>
-                    <p className="font-serif text-3xl font-bold text-[#082A55]">
-                      Local
-                    </p>
-                    <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
-                      Team
-                    </p>
+                  <div className="absolute right-[18%] bottom-[24%] z-20">
+                    <LocationPin label="Oak Brook" />
+                  </div>
+
+                  <div className="absolute left-[28%] bottom-[18%] z-20">
+                    <LocationPin label="Naperville" />
+                  </div>
+
+                  {/* Center glow */}
+                  <div className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C99A3E]/15 blur-2xl" />
+                </div>
+
+                {/* Bottom stats - no longer absolute */}
+                <div className="mt-6 rounded-[1.4rem] border border-white/70 bg-white/90 p-5 shadow-[0_18px_45px_rgba(4,27,56,0.14)] backdrop-blur-2xl">
+                  <div className="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                      <p className="font-serif text-3xl font-bold text-[#082A55]">
+                        20+
+                      </p>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
+                        Areas
+                      </p>
+                    </div>
+
+                    <div className="border-x border-[#E6E1D8]">
+                      <p className="font-serif text-3xl font-bold text-[#082A55]">
+                        Free
+                      </p>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
+                        Visit
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="font-serif text-3xl font-bold text-[#082A55]">
+                        Local
+                      </p>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
+                        Team
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
