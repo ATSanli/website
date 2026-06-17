@@ -99,3 +99,49 @@ model CurtainShowcaseItem {
 
   @@index([isActive, sortOrder])
 }
+
+model GalleryItem {
+  id                 String   @id @default(uuid())
+  title              String
+  category           String?
+  imageUrl           String
+  cloudinaryPublicId String?
+  sortOrder          Int      @default(0)
+  isFeatured         Boolean  @default(false)
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model ProductCategory {
+  id                 String    @id @default(uuid())
+  name               String
+  slug               String    @unique
+  description        String?
+  imageUrl           String?
+  cloudinaryPublicId String?
+  sortOrder          Int       @default(0)
+  isActive           Boolean   @default(true)
+
+  products           Product[]
+
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
+
+model Product {
+  id                 String           @id @default(uuid())
+  categoryId         String?
+  category           ProductCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  name               String
+  slug               String           @unique
+  description        String?
+  imageUrl           String?
+  cloudinaryPublicId String?
+  sortOrder          Int              @default(0)
+  isActive           Boolean          @default(true)
+
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+}

@@ -21,7 +21,7 @@ export default function AdminCurtainShowcasePage() {
               </p>
 
               <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#082A55] md:text-4xl">
-                Curtain Showcase Management
+                Curtain Showcase Management on the Homepage
               </h1>
 
               <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64748B]">

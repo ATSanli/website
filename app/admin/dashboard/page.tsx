@@ -227,6 +227,22 @@ export default function AdminDashboard() {
                   />
 
                   <AdminShortcut
+                    href="/admin/gallery"
+                    icon="🖼️"
+                    title="Project Gallery"
+                    description="Upload and manage homepage project gallery images."
+                    badge="Gallery"
+                  />
+
+                  <AdminShortcut
+                    href="/admin/catalog"
+                    icon="📦"
+                    title="Catalog Management"
+                    description="Manage product categories and products with images."
+                    badge="Products"
+                  />
+
+                  <AdminShortcut
                     href="/#appointment"
                     icon="📝"
                     title="Quote Form"
@@ -419,6 +435,7 @@ function AdminShortcut({
       >
         Open →
       </p>
+      
     </Link>
   );
 }
