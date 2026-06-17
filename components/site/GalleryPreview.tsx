@@ -18,9 +18,7 @@ export default function GalleryPreview() {
   useEffect(() => {
     const fetchGallery = async () => {
       try {
-        const res = await fetch('/api/gallery?featured=1&limit=6', {
-          cache: 'no-store',
-        });
+        const res = await fetch('/api/gallery', { cache: 'no-store' });
 
         if (!res.ok) {
           throw new Error('Failed to fetch gallery.');

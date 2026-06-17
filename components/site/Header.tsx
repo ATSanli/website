@@ -1,11 +1,96 @@
 'use client';
 
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { siteConfig, navigation } from '@/lib/config';
 
+type CatalogCategory = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  imageUrl: string | null;
+  sortOrder: number;
+};
+
+const excludedNavigationLabels = new Set([
+  'Blinds',
+  'Shades',
+  'Curtains',
+  'Drapery',
+  'Motorization',
+]);
+
+function getCategoryHref(category: { slug: string; name: string }) {
+  const slug = category.slug.toLowerCase();
+
+  if (slug === 'blinds' || slug.startsWith('blinds-')) return '/blinds';
+  if (slug === 'shades' || slug.startsWith('shades-')) return '/shades';
+  if (slug === 'curtains' || slug.startsWith('curtains-')) return '/curtains';
+  if (slug === 'drapery' || slug.startsWith('drapery-')) return '/drapery';
+  if (slug === 'motorization' || slug.startsWith('motorization-')) {
+    return '/motorization';
+  }
+
+  return `/products/${category.slug}`;
+}
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const [categories, setCategories] = useState<CatalogCategory[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+  const productsMenuRef = useRef<HTMLDivElement>(null);
+
+  const publicNavigation = navigation.filter(
+    (item) => !excludedNavigationLabels.has(item.label)
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadCategories = async () => {
+      setCatalogLoading(true);
+
+      try {
+        const response = await fetch('/api/catalog', {
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+
+        const payload = (await response.json()) as {
+          categories?: CatalogCategory[];
+        };
+
+        setCategories(Array.isArray(payload.categories) ? payload.categories : []);
+      } catch (error) {
+        if ((error as Error).name !== 'AbortError') {
+          setCategories([]);
+        }
+      } finally {
+        setCatalogLoading(false);
+      }
+    };
+
+    loadCategories();
+
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const handlePointerDown = (event: Event) => {
+      if (
+        productsMenuRef.current &&
+        !productsMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsProductsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+
+    return () => document.removeEventListener('mousedown', handlePointerDown);
+  }, []);
 
   const handlePhoneClick = (event?: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => {
     event?.preventDefault();
@@ -46,7 +131,72 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-1 xl:flex">
-            {navigation.map((item) => (
+            <div ref={productsMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setIsProductsOpen((value) => !value)}
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-[#334155] transition duration-300 hover:bg-[#F7F2EA] hover:text-[#082A55]"
+                aria-expanded={isProductsOpen}
+                aria-haspopup="menu"
+              >
+                Our Products
+                <svg
+                  className={`h-4 w-4 transition-transform ${isProductsOpen ? 'rotate-180' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              <div
+                className={`absolute left-0 top-full z-20 mt-3 w-[18rem] overflow-hidden rounded-[1.5rem] border border-[#E6E1D8] bg-white shadow-[0_24px_70px_rgba(4,27,56,0.12)] transition-all duration-200 ${
+                  isProductsOpen
+                    ? 'pointer-events-auto translate-y-0 opacity-100'
+                    : 'pointer-events-none -translate-y-2 opacity-0'
+                }`}
+              >
+                <div className="border-b border-[#E6E1D8] bg-[#F7F2EA] px-4 py-3">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
+                    Shop by Category
+                  </p>
+                  <p className="mt-1 text-sm font-bold text-[#082A55]">
+                    Our Products
+                  </p>
+                </div>
+
+                <div className="max-h-[24rem] overflow-y-auto p-2">
+                  {catalogLoading ? (
+                    <p className="px-3 py-4 text-sm text-[#64748B]">
+                      Loading categories...
+                    </p>
+                  ) : categories.length > 0 ? (
+                    categories.map((category) => (
+                      <Link
+                        key={category.id}
+                        href={getCategoryHref(category)}
+                        className="block rounded-2xl px-3 py-3 text-sm font-semibold text-[#082A55] transition hover:bg-[#F7F2EA]"
+                        onClick={() => setIsProductsOpen(false)}
+                      >
+                        {category.name}
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="px-3 py-4 text-sm text-[#64748B]">
+                      No products available.
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {publicNavigation.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
@@ -115,8 +265,64 @@ export default function Header() {
           }`}
         >
           <div className="rounded-[1.5rem] border border-[#E6E1D8] bg-white p-4 shadow-[0_24px_70px_rgba(4,27,56,0.12)]">
+            <div className="mb-4 rounded-[1.25rem] border border-[#E6E1D8] bg-[#F7F2EA] p-4">
+              <button
+                type="button"
+                onClick={() => setIsProductsOpen((value) => !value)}
+                className="flex w-full items-center justify-between gap-3 text-left text-sm font-bold text-[#082A55]"
+                aria-expanded={isProductsOpen}
+              >
+                <span>Our Products</span>
+                <svg
+                  className={`h-4 w-4 transition-transform ${isProductsOpen ? 'rotate-180' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              <div
+                className={`grid overflow-hidden transition-all duration-300 ${
+                  isProductsOpen
+                    ? 'mt-3 grid-rows-[1fr] opacity-100'
+                    : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  {catalogLoading ? (
+                    <p className="px-1 py-2 text-sm text-[#64748B]">
+                      Loading categories...
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                      {categories.map((category) => (
+                        <Link
+                          key={category.id}
+                          href={getCategoryHref(category)}
+                          className="rounded-2xl px-4 py-3 text-sm font-semibold text-[#082A55] transition hover:bg-white"
+                          onClick={() => {
+                            setIsProductsOpen(false);
+                            setIsMenuOpen(false);
+                          }}
+                        >
+                          {category.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
             <nav className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-              {navigation.map((item) => (
+              {publicNavigation.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}

@@ -238,7 +238,7 @@ export default function AdminDashboard() {
                     href="/admin/catalog"
                     icon="📦"
                     title="Catalog Management"
-                    description="Manage product categories and products with images."
+                    description="Manage product categories, product pages and images."
                     badge="Products"
                   />
 

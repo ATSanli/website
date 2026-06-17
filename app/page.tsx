@@ -1,6 +1,5 @@
 import Hero from '@/components/site/Hero';
 import TrustBar from '@/components/site/TrustBar';
-import ProductCategories from '@/components/site/ProductCategories';
 import WhyChooseUs from '@/components/site/WhyChooseUs';
 import HowItWorks from '@/components/site/HowItWorks';
 import GalleryPreview from '@/components/site/GalleryPreview';
@@ -18,7 +17,6 @@ export default function Home() {
 
       {/* scroll effect products*/ }
       <CurtainShowcase />
-
 
       {/* Trust Bar - extra top padding allows hero form to overlap beautifully */}
       <section className="relative z-0 bg-white pt-10 lg:pt-10">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
@@ -8,6 +9,7 @@ import Input from '@/components/ui/Input';
 type Category = {
   id: string;
   name: string;
+  slug: string;
   description?: string | null;
   imageUrl?: string | null;
   cloudinaryPublicId?: string | null;
@@ -37,6 +39,20 @@ const emptyImage = {
   imageUrl: '',
   cloudinaryPublicId: '',
 };
+
+function getCategoryHref(category: { slug: string; name: string }) {
+  const slug = category.slug.toLowerCase();
+
+  if (slug === 'blinds' || slug.startsWith('blinds-')) return '/blinds';
+  if (slug === 'shades' || slug.startsWith('shades-')) return '/shades';
+  if (slug === 'curtains' || slug.startsWith('curtains-')) return '/curtains';
+  if (slug === 'drapery' || slug.startsWith('drapery-')) return '/drapery';
+  if (slug === 'motorization' || slug.startsWith('motorization-')) {
+    return '/motorization';
+  }
+
+  return `/products/${category.slug}`;
+}
 
 export default function CatalogAdmin() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -498,6 +514,7 @@ export default function CatalogAdmin() {
             subtitle: `${category._count?.products || 0} products`,
             imageUrl: category.imageUrl,
             isActive: category.isActive,
+            href: getCategoryHref(category),
             onToggle: () =>
               toggleActive('category', category.id, !category.isActive),
             onDelete: () => deleteItem('category', category.id),
@@ -582,6 +599,7 @@ function ListPanel({
     subtitle: string;
     imageUrl?: string | null;
     isActive: boolean;
+    href?: string;
     onToggle: () => void;
     onDelete: () => void;
   }[];
@@ -646,6 +664,15 @@ function ListPanel({
                     >
                       {item.isActive ? 'Deactivate' : 'Activate'}
                     </button>
+
+                    {item.href && (
+                      <Link
+                        href={item.href}
+                        className="rounded-full border border-[#C99A3E]/40 bg-[#FFF8E9] px-3 py-2 text-xs font-bold text-[#8C650F] transition hover:bg-[#C99A3E] hover:text-white"
+                      >
+                        View Page
+                      </Link>
+                    )}
 
                     <button
                       type="button"

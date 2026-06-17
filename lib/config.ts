@@ -98,12 +98,7 @@ export const colors = {
 };
 
 export const navigation = [
-  { label: 'Home', href: '#home' },
-  { label: 'Blinds', href: '/blinds' },
-  { label: 'Shades', href: '/shades' },
-  { label: 'Curtains', href: '/curtains' },
-  { label: 'Drapery', href: '/drapery' },
-  { label: 'Motorization', href: '/motorization' },
+
   { label: 'Gallery', href: '/gallery' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
