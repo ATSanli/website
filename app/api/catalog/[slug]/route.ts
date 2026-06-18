@@ -100,9 +100,10 @@ async function findCatalogCategory(slug: string) {
   });
 
   return (
-    categories.find((category: { name: string }) => {
-      return normalizeText(category.name) === humanizedSlug;
-    }) || null
+    categories.find(
+      (category: { name: string }) =>
+        normalizeText(category.name) === humanizedSlug
+    ) || null
   );
 }
 
