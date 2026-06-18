@@ -187,7 +187,7 @@ export default async function GalleryPage() {
                   }`}
                 >
                   <div
-                    className={`relative overflow-hidden bg-[#F7F2EA] ${
+                    className={`relative h-full bg-[#F7F2EA] ${
                       index === 0 ? 'h-[430px]' : 'h-80'
                     }`}
                   >

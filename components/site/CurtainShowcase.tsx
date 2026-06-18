@@ -263,7 +263,7 @@ export default function CurtainShowcase() {
       {/* Desktop sticky scroll animation */}
       <div
         ref={desktopStickyRef}
-        className="hidden lg:sticky lg:top-[88px] lg:flex lg:h-[calc(100vh-88px)] lg:items-center lg:overflow-hidden"
+        className="hidden lg:sticky lg:top-[10px] lg:flex lg:h-[calc(100vh-88px)] lg:items-start lg:overflow-hidden lg:pt-8"
       >
         <div className="container-max w-full">
           <div className="mx-auto mb-10 max-w-3xl text-center">
@@ -339,8 +339,8 @@ export default function CurtainShowcase() {
         className="sticky top-[72px] flex h-[calc(100vh-72px)] items-center overflow-hidden py-5 lg:hidden"
       >
         <div className="container-max w-full">
-          <div className="mb-5 text-center">
-            <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
+          <div className="mb-3 text-center">
+            <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
               Curtains Collection
             </p>
 

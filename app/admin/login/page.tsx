@@ -39,6 +39,7 @@ export default function AdminLogin() {
 
       // Redirect to dashboard
       router.push('/admin/dashboard');
+      router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');
       setIsLoading(false);

@@ -98,11 +98,11 @@ export default function GalleryPreview() {
               {items.map((item, index) => (
                 <article
                   key={item.id}
-                  className={`group relative overflow-hidden rounded-[1.6rem] border border-[#E6E1D8] bg-[#F7F2EA] shadow-[0_18px_45px_rgba(4,27,56,0.08)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(4,27,56,0.16)] ${
+                  className={`group relative h-80 overflow-hidden rounded-[1.6rem] border border-[#E6E1D8] bg-[#F7F2EA] shadow-[0_18px_45px_rgba(4,27,56,0.08)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(4,27,56,0.16)] lg:h-[420px] ${
                     index === 0 ? 'lg:col-span-2' : ''
                   }`}
                 >
-                  <div className={`${index === 0 ? 'h-[420px]' : 'h-80'} relative`}>
+                  <div className="relative h-full">
                     <img
                       src={item.imageUrl}
                       alt={item.title}

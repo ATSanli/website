@@ -1,27 +1,53 @@
 'use client';
 
+import type { MouseEvent } from 'react';
 import { siteConfig } from '@/lib/config';
 import Button from '@/components/ui/Button';
 import AppointmentForm from '@/components/site/AppointmentForm';
 
 export default function Hero() {
-  const handlePhoneClick = (e: React.MouseEvent) => {
+  const handlePhoneClick = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    window.location.href = `tel:${siteConfig.phone}`;
+
+    const cleanPhone = siteConfig.phone.replace(/[^\d+]/g, '');
+    window.location.href = `tel:${cleanPhone}`;
   };
 
   const scrollToAppointment = () => {
     const el = document.getElementById('appointment');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    window.location.href = '/#appointment';
   };
 
   return (
     <section
       id="home"
-      className="relative overflow-visible bg-[radial-gradient(circle_at_20%_20%,rgba(201,154,62,0.13),transparent_28%),linear-gradient(135deg,#fbf7ef_0%,#ffffff_45%,#f7f2ea_100%)] pt-14 pb-16 lg:pt-20 lg:pb-8"
+      className="relative overflow-hidden bg-[#F7F2EA] pb-16 pt-14 lg:overflow-visible lg:pb-8 lg:pt-20"
     >
-      {/* soft premium background details */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    {/* Hero background image */}
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="/images/hero-blinds-bg.png"
+        alt=""
+        aria-hidden="true"
+        className="h-full w-full object-cover opacity-100"
+      />
+
+      {/* Soft readable overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#F7F2EA]/85 via-white/55 to-[#F7F2EA]/20" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-transparent to-[#F7F2EA]/75" />
+
+      {/* Navy depth on right side */}
+      <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#082A55]/12 to-transparent" />
+    </div>  
+
+      {/* Soft premium background details */}
+      <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
         <div className="absolute left-[-8rem] top-20 h-72 w-72 rounded-full bg-[#C99A3E]/10 blur-3xl" />
         <div className="absolute right-[-10rem] top-10 h-96 w-96 rounded-full bg-[#082A55]/10 blur-3xl" />
         <div className="absolute bottom-[-8rem] left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
@@ -30,7 +56,7 @@ export default function Hero() {
       <div className="container-max relative z-10">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 xl:gap-20">
           {/* Left Content */}
-          <div className="max-w-2xl pt-2 lg:pt-8">
+          <div className="relative max-w-2xl pt-2 lg:pt-8">
             <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-[#0b4ea2]">
               Premium Window Solutions
             </p>
@@ -58,6 +84,7 @@ export default function Hero() {
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#082A55] text-xs font-bold text-white shadow-sm">
                     ✓
                   </span>
+
                   <span className="font-semibold text-[#082A55]">{item}</span>
                 </div>
               ))}
@@ -93,13 +120,13 @@ export default function Hero() {
                   Free In-Home Consultation
                 </p>
 
-                <h2 className="font-serif text-2xl font-bold leading-none tracking-[-0.02em] sm:text-3xl text-white/80">
+                <h2 className="font-serif text-2xl font-bold leading-none tracking-[-0.02em] text-white/80 sm:text-3xl">
                   Get Free Window
                   <br />
                   Treatment Quote
                 </h2>
 
-                <div className="mx-auto mt-4 h-px w-16 bg-[#FFFFFF]" />
+                <div className="mx-auto mt-4 h-px w-16 bg-white" />
 
                 <p className="mt-3 text-sm text-white/80">
                   No obligation. 100% Free.
@@ -107,17 +134,16 @@ export default function Hero() {
               </div>
 
               <div className="bg-white p-3.5 sm:p-4">
-                <AppointmentForm variant="mini" submitLabel="Request Free Quote" />
+                <AppointmentForm
+                  variant="mini"
+                  submitLabel="Request Free Quote"
+                />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom fade into next section */}
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#F7F2EA]/80" />
     </section>
-
-    
   );
 }
