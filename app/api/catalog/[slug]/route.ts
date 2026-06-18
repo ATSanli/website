@@ -101,8 +101,7 @@ async function findCatalogCategory(slug: string) {
 
   return (
     categories.find(
-      (category: { name: string }) =>
-        normalizeText(category.name) === humanizedSlug
+      (category) => normalizeText(category.name) === humanizedSlug
     ) || null
   );
 }
