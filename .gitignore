@@ -50,4 +50,4 @@ yarn-error.log*
 next-env.d.ts
 
 #scripts
-/scripts
+app/scripts/
