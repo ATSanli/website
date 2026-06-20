@@ -8,12 +8,20 @@ import ServiceAreas from '@/components/site/ServiceAreas';
 import FAQSection from '@/components/site/FAQSection';
 import FinalCTA from '@/components/site/FinalCTA';
 import CurtainShowcase from '@/components/site/CurtainShowcase';
+import Installation from '@/components/site/installation';
 
 export default function Home() {
   return (
     <>
       {/* Hero Section - includes the main quote form */}
       <Hero />
+
+      {/* Why Choose Us */}
+      <WhyChooseUs />
+
+      {/*installation*/}
+
+      <Installation />
 
       {/* scroll effect products*/ }
       <CurtainShowcase />

@@ -67,35 +67,30 @@ export const services = [
 
 export const whyChooseUs = [
   {
-    title: 'Tailored for Your Home',
+    title: 'Free In-Home Consultation' ,
     description:
       'Custom measurements and personalized recommendations for your unique space.',
-    icon: '📏',
+    icon: '🏠',
   },
   {
-    title: 'Expert Design Advice',
+    title: 'Professional Installation',
     description:
       'Our team provides professional guidance on colors, styles, and materials.',
-    icon: '🎨',
+    icon: '🛠️',
   },
   {
-    title: 'High-Quality Materials',
+    title: 'Custom-Made Solutions',
     description:
       'Premium fabrics including blackout, sheer, linen, velvet, and cotton blends.',
     icon: '🧵',
   },
   {
-    title: 'Local Chicago Service',
+    title: 'Motorization Experts',
     description:
-      'Proudly serving Chicago and nearby areas with dedicated customer care.',
-    icon: '📍',
+      'We specialize in smart motorization for convenience and energy efficiency.',
+    icon: '🤖',
   },
-  {
-    title: 'Professional Installation',
-    description:
-      'Our expert team ensures perfect installation and fitting of your window treatments.',
-    icon: '🔧',
-  },
+
 ];
 
 export const howItWorks = [

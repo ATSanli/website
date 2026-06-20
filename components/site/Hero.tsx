@@ -95,15 +95,14 @@ export default function Hero() {
             </div>
 
             <p className="mb-7 max-w-xl text-base leading-8 text-[#24364f] sm:text-lg">
-              Free in-home consultation, custom measurements, and professional
-              installation for a perfect fit and timeless style.
+              RECENTLY MOVED? Recently Moved Into A New Home?
             </p>
 
             <div className="mb-10 flex flex-wrap items-center gap-3 lg:mb-12">
               {[
-                'Made to Measure',
-                'Fast & Professional Installation',
-                'Local Chicago Service',
+                'Free Measurement',
+                'Professional Installation',
+                'Fast Turnaround',
               ].map((item) => (
                 <div
                   key={item}
