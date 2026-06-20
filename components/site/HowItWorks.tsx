@@ -98,42 +98,6 @@ export default function HowItWorks() {
             </div>
           </div>
         </div>
-
-        {/* CTA */}
-        <div className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-[#E6E1D8] bg-white shadow-[0_24px_70px_rgba(4,27,56,0.10)]">
-          <div className="grid grid-cols-1 items-center gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
-            <div>
-              <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-                Ready to start?
-              </p>
-
-              <h3 className="font-serif text-3xl font-bold leading-tight text-[#082A55] sm:text-4xl">
-                Book Your Free In-Home Consultation
-              </h3>
-
-              <p className="mt-3 text-sm leading-6 text-[#64748B] sm:text-base">
-                Tell us about your project and we’ll help you choose the perfect
-                window treatment solution.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <a
-                href="#appointment"
-                className="inline-flex items-center justify-center rounded-full bg-[#082A55] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_16px_35px_rgba(8,42,85,0.25)] transition hover:bg-[#041B38]"
-              >
-                Request Free Quote
-              </a>
-
-              <a
-                href="tel:+13129989594"
-                className="inline-flex items-center justify-center rounded-full border border-[#082A55]/20 bg-white px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#082A55] transition hover:border-[#082A55] hover:bg-[#082A55] hover:text-white"
-              >
-                Call Now
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

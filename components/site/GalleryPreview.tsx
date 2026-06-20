@@ -131,29 +131,9 @@ export default function GalleryPreview() {
           )}
 
           <div className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-[#E6E1D8] bg-[#F7F2EA] shadow-[0_24px_70px_rgba(4,27,56,0.10)]">
-            <div className="grid grid-cols-1 items-center gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
-                <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-                  Inspired by these projects?
-                </p>
-
-                <h3 className="font-serif text-3xl font-bold leading-tight text-[#082A55] sm:text-4xl">
-                  Let’s Design Yours Next.
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#64748B] sm:text-base">
-                  Book a free consultation and discover the right window
-                  treatment solution for your home.
-                </p>
-              </div>
 
               <div className="flex flex-col gap-3">
-                <a
-                  href="#appointment"
-                  className="rounded-full bg-[#082A55] px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_16px_35px_rgba(8,42,85,0.25)] transition hover:bg-[#041B38]"
-                >
-                  Book Free Consultation
-                </a>
+
 
                 <a
                   href="/gallery"
@@ -162,7 +142,6 @@ export default function GalleryPreview() {
                   View Full Gallery
                 </a>
               </div>
-            </div>
           </div>
         </div>
       </section>

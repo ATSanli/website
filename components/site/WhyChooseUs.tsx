@@ -13,53 +13,27 @@ export default function WhyChooseUs() {
 
       <div className="container-max relative z-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* Image */}
-          <div className="relative">
-            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-[#082A55]/10 blur-2xl" />
+ {/* Image */}
+<div className="relative mx-auto w-full max-w-md lg:max-w-none">
+  <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-[#082A55]/10 blur-2xl" />
 
-            <div className="overflow-hidden rounded-[2rem] border border-[#E6E1D8] bg-[#F7F2EA] shadow-[0_28px_80px_rgba(4,27,56,0.14)]">
-              <div className="relative h-[360px] w-full overflow-hidden sm:h-[430px] lg:h-[500px]">
-                <img
-                  src="/images/why-choose-us.jpg"
-                  alt="Custom window treatments installation"
-                  className="h-full w-full object-cover object-center"
-                />
+  <div className="overflow-hidden rounded-[1.7rem] border border-white/70 bg-white/55 shadow-[0_24px_65px_rgba(4,27,56,0.16)] backdrop-blur-md">
+    <div className="relative h-[210px] w-full overflow-hidden rounded-[1.5rem] border border-white/70 bg-[#F7F2EA] sm:h-[300px] lg:h-[250px] lg:w-[600px]">
+      <img
+        src="/images/why-choose-us.jpg"
+        alt="Custom window treatments installation"
+        className="h-full w-full object-cover object-center opacity-95"
+      />
 
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#041B38]/45" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#041B38]/8 via-transparent to-[#041B38]/35" />
+      <div className="absolute inset-0 ring-1 ring-inset ring-white/45" />
 
-                <div className="absolute bottom-5 left-5 right-5 rounded-[1.3rem] border border-white/60 bg-white/90 p-5 shadow-[0_18px_45px_rgba(4,27,56,0.14)] backdrop-blur">
-                  <div className="grid grid-cols-3 gap-3 text-center">
-                    <div>
-                      <p className="font-serif text-2xl font-bold text-[#082A55]">
-                        Free
-                      </p>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#64748B]">
-                        Quote
-                      </p>
-                    </div>
-
-                    <div className="border-x border-[#E6E1D8]">
-                      <p className="font-serif text-2xl font-bold text-[#082A55]">
-                        100%
-                      </p>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#64748B]">
-                        Custom
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="font-serif text-2xl font-bold text-[#082A55]">
-                        Local
-                      </p>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#64748B]">
-                        Chicago
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className="absolute bottom-3 left-3 rounded-full border border-white/50 bg-white/75 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#082A55] backdrop-blur-md">
+        Premium Service
+      </div>
+    </div>
+  </div>
+</div>
 
           {/* Content */}
           <div>
@@ -98,19 +72,7 @@ export default function WhyChooseUs() {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href="#appointment"
-                className="inline-flex items-center justify-center rounded-full bg-[#082A55] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_16px_35px_rgba(8,42,85,0.25)] transition hover:bg-[#041B38]"
-              >
-                Book Free Consultation
-              </a>
 
-              <a
-                href="#gallery"
-                className="inline-flex items-center justify-center rounded-full border border-[#082A55]/20 bg-white px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#082A55] transition hover:border-[#082A55] hover:bg-[#082A55] hover:text-white"
-              >
-                View Our Work
-              </a>
             </div>
           </div>
         </div>

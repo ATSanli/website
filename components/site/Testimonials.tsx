@@ -133,41 +133,7 @@ export default function Testimonials() {
           ))}
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-[#E6E1D8] bg-[#082A55] shadow-[0_24px_70px_rgba(4,27,56,0.18)]">
-          <div className="grid grid-cols-1 items-center gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
-            <div>
-              <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-                Join our happy customers
-              </p>
 
-              <h3 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
-                Ready for a Window Treatment Upgrade?
-              </h3>
-
-              <p className="mt-3 text-sm leading-6 text-white/75 sm:text-base">
-                Book your free in-home consultation and let us help you find
-                the perfect style for your space.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <a
-                href="#appointment"
-                className="inline-flex items-center justify-center rounded-full bg-[#C99A3E] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_16px_35px_rgba(201,154,62,0.25)] transition hover:bg-white hover:text-[#082A55]"
-              >
-                Book Free Consultation
-              </a>
-
-              <a
-                href="tel:+13129989594"
-                className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-[#082A55]"
-              >
-                Call Now
-              </a>
-            </div>
-          </div>
-        </div>
 
         {/* Micro trust text */}
         <div className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-xs font-bold uppercase tracking-[0.16em] text-[#64748B]">

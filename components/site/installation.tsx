@@ -7,7 +7,7 @@ export default function Installation() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-white py-16 lg:py-12">
+    <section className="relative overflow-hidden bg-white py-14 lg:py-12">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-[-8rem] top-10 h-72 w-72 rounded-full bg-[#C99A3E]/10 blur-3xl" />
         <div className="absolute right-[-10rem] bottom-10 h-80 w-80 rounded-full bg-[#082A55]/10 blur-3xl" />
@@ -15,33 +15,61 @@ export default function Installation() {
 
       <div className="container-max relative z-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          {/* Video */}
-          <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
-            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-[#082A55]/10 blur-2xl" />
+{/* Video */}
+<div className="relative mx-auto w-full max-w-md lg:max-w-none">
+  <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-[#082A55]/10 blur-2xl" />
 
-            <div className="overflow-hidden rounded-[1.7rem] border border-white/70 bg-[#041B38] shadow-[0_30px_80px_rgba(4,27,56,0.18)]">
-              <div className="relative aspect-[4/5] w-full overflow-hidden lg:aspect-[16/11]">
-                <video
-                  className="h-full w-full scale-[1.18] object-cover object-[center_88%] opacity-95"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  poster="/images/hero-blinds-bg.png"
-                  aria-hidden="true"
-                >
-                  <source
-                    src="/videos/eblind_store_installation_video.mp4"
-                    type="video/mp4"
-                  />
-                </video>
+  {/* Desktop Video */}
+  <div className="mb-7 hidden lg:block">
+    <div className="relative h-[250px] w-[600px] overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/55 shadow-[0_24px_65px_rgba(4,27,56,0.16)] backdrop-blur-md">
+      <video
+        className="h-full w-full scale-[1.18] object-cover object-[center_88%] opacity-95"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/images/hero-blinds-bg.png"
+        aria-hidden="true"
+      >
+        <source
+          src="/videos/eblind_store_installation_video.mp4"
+          type="video/mp4"
+        />
+      </video>
 
-                <div className="absolute inset-0 bg-gradient-to-b from-[#041B38]/10 via-transparent to-[#041B38]/35" />
-                <div className="absolute inset-0 ring-1 ring-inset ring-white/40" />
-              </div>
-            </div>
-          </div>
+      <div className="absolute inset-0 bg-gradient-to-b from-[#041B38]/8 via-transparent to-[#041B38]/35" />
+      <div className="absolute inset-0 ring-1 ring-inset ring-white/45" />
+    </div>
+  </div>
+
+  {/* Mobile Video */}
+  <div className="mb-4 overflow-hidden rounded-[1.4rem] border border-white/70 bg-white/60 shadow-[0_20px_55px_rgba(4,27,56,0.14)] backdrop-blur-md lg:hidden">
+    <div className="relative h-[210px] overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/55 shadow-[0_24px_65px_rgba(4,27,56,0.16)] backdrop-blur-md">
+      <video
+        className="h-full w-full scale-[1.22] object-cover object-[center_82%] opacity-95"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/images/hero-blinds-bg.png"
+        aria-hidden="true"
+      >
+        <source
+          src="/videos/eblind_store_installation_video.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      <div className="absolute inset-0 bg-gradient-to-b from-[#041B38]/8 via-transparent to-[#041B38]/35" />
+
+      <div className="absolute bottom-3 left-3 rounded-full border border-white/50 bg-white/75 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#082A55] backdrop-blur-md">
+        Professional Install
+      </div>
+    </div>
+  </div>
+</div>
 
           {/* Content */}
           <div>

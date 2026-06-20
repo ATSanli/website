@@ -87,15 +87,40 @@ export default function Hero() {
 
                 <div className="absolute inset-0 bg-gradient-to-b from-[#041B38]/8 via-transparent to-[#041B38]/35" />
                 <div className="absolute inset-0 ring-1 ring-inset ring-white/45" />
-
-                <div className="absolute bottom-3 left-3 rounded-full border border-white/50 bg-white/75 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#082A55] backdrop-blur-md">
-                  Motorized Blinds
-                </div>
               </div>
             </div>
 
-            <p className="mb-7 max-w-xl text-base leading-8 text-[#24364f] sm:text-lg">
-              RECENTLY MOVED? Recently Moved Into A New Home?
+            {/* Mobile Video - compact */}
+            <div className="mb-4 overflow-hidden rounded-[1.4rem] border border-white/70 bg-white/60 shadow-[0_20px_55px_rgba(4,27,56,0.14)] backdrop-blur-md xl:hidden">
+              <div className="relative h-[210px] overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/55 shadow-[0_24px_65px_rgba(4,27,56,0.16)] backdrop-blur-md">
+                <video
+                  className="h-full w-full scale-[1.22] object-cover object-[center_82%] opacity-95"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster="/images/hero-blinds-bg.png"
+                  aria-hidden="true"
+                >
+                  <source src="/videos/eblind_store_hero_video.mp4" type="video/mp4" />
+                </video>
+
+                <div className="absolute inset-0 bg-gradient-to-b from-[#041B38]/8 via-transparent to-[#041B38]/35" />
+
+                <div className="absolute bottom-3 left-3 rounded-full border border-white/50 bg-white/75 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#082A55] backdrop-blur-md">
+                  Smart Comfort
+                </div>
+              </div>
+            </div>            
+
+            <h2 className="max-w-xl font-serif text-3xl font-bold leading-tight tracking-[-0.02em] text-[#082A55] sm:text-4xl lg:text-2xl">
+              Recently Moved? Upgrade Your New Home with Smart Window Treatments.
+            </h2>
+
+            <p className="mt-4 max-w-xl text-base leading-7 text-[#64748B]">
+              From custom blinds and shades to motorized, smart-home-ready solutions,
+              we make every window treatment simple, stylish, and convenient.
             </p>
 
             <div className="mb-10 flex flex-wrap items-center gap-3 lg:mb-12">
@@ -145,29 +170,7 @@ export default function Hero() {
 
 
 
-            {/* Mobile Video - compact */}
-            <div className="mb-4 overflow-hidden rounded-[1.4rem] border border-white/70 bg-white/60 shadow-[0_20px_55px_rgba(4,27,56,0.14)] backdrop-blur-md xl:hidden">
-              <div className="relative h-[210px] overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/55 shadow-[0_24px_65px_rgba(4,27,56,0.16)] backdrop-blur-md">
-                <video
-                  className="h-full w-full scale-[1.22] object-cover object-[center_82%] opacity-95"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  poster="/images/hero-blinds-bg.png"
-                  aria-hidden="true"
-                >
-                  <source src="/videos/eblind_store_hero_video.mp4" type="video/mp4" />
-                </video>
 
-                <div className="absolute inset-0 bg-gradient-to-b from-[#041B38]/8 via-transparent to-[#041B38]/35" />
-
-                <div className="absolute bottom-3 left-3 rounded-full border border-white/50 bg-white/75 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#082A55] backdrop-blur-md">
-                  Smart Comfort
-                </div>
-              </div>
-            </div>
 
             <div className="overflow-hidden rounded-[1.65rem] border border-[#082A55]/20 bg-white shadow-[0_35px_90px_rgba(4,27,56,0.22)]">
               <div className="bg-gradient-to-br from-[#082A55] via-[#062347] to-[#041B38] px-6 py-6 text-center text-white sm:px-8">

@@ -16,12 +16,14 @@ export default function Home() {
       {/* Hero Section - includes the main quote form */}
       <Hero />
 
-      {/* Why Choose Us */}
-      <WhyChooseUs />
-
       {/*installation*/}
 
       <Installation />
+
+      {/* Why Choose Us */}
+      <WhyChooseUs />
+
+
 
       {/* scroll effect products*/ }
       <CurtainShowcase />
@@ -34,8 +36,7 @@ export default function Home() {
       {/* Beautiful Curtains Showcase */}
       <GalleryPreview />
 
-      {/* Why Choose Us */}
-      <WhyChooseUs />
+  
 
       {/* How It Works */}
       <HowItWorks />
@@ -46,8 +47,6 @@ export default function Home() {
       {/* Service Areas */}
       <ServiceAreas />
 
-      {/* FAQ Section */}
-      <FAQSection />
 
       {/* Final CTA */}
       <FinalCTA />
