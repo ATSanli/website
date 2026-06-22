@@ -24,13 +24,6 @@ export default function Home() {
       {/* Landing Gallery */}
       <LandingGallery />
 
-      {/* Why Choose Us */}
-      <WhyChooseUs />
-
-
-      {/* scroll effect products*/ }
-      <CurtainShowcase />
-
       {/* Final CTA */}
       <FinalCTA />
     </>
