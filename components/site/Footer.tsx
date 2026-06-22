@@ -39,42 +39,8 @@ export default function Footer() {
       </div>
 
       <div className="container-max relative z-10">
-        {/* Top CTA Strip */}
-        <div className="border-b border-white/10 py-10">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div>
-              <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.24em] text-[#C99A3E]">
-                Free In-Home Consultation
-              </p>
-
-              <h2 className="font-serif text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
-                Ready to Upgrade Your Windows?
-              </h2>
-
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/65 sm:text-base">
-                Book a free consultation for custom blinds, shades, curtains,
-                drapery, and motorized window treatments in Chicago.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-              <button
-                type="button"
-                onClick={scrollToAppointment}
-                className="rounded-full bg-[#C99A3E] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_16px_35px_rgba(201,154,62,0.25)] transition hover:bg-white hover:text-[#082A55]"
-              >
-                Book Free Consultation
-              </button>
-
-              <a
-                href={`tel:${siteConfig.phone}`}
-                className="rounded-full border border-white/15 bg-white/10 px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-[#082A55]"
-              >
-                Call Now
-              </a>
-            </div>
-          </div>
-        </div>
+        
+        
 
         {/* Main Footer */}
         <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr] lg:py-16">

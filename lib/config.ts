@@ -98,8 +98,11 @@ export const colors = {
 };
 
 export const navigation = [
-
+  { label: 'Inspiration', href: '#inspiration' },
+  { label: 'Products', href: '/products' },
+  { label: 'About Us', href: '/aboutus' },
+  { label: 'Reviews', href: '/reviews' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
+  
 ];

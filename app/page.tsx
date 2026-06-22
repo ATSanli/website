@@ -9,6 +9,8 @@ import FAQSection from '@/components/site/FAQSection';
 import FinalCTA from '@/components/site/FinalCTA';
 import CurtainShowcase from '@/components/site/CurtainShowcase';
 import Installation from '@/components/site/installation';
+import LandingGallery from '@/components/site/LandingGallery';
+
 
 export default function Home() {
   return (
@@ -16,37 +18,18 @@ export default function Home() {
       {/* Hero Section - includes the main quote form */}
       <Hero />
 
-      {/*installation*/}
+      {/* How It Works */}
+      <HowItWorks />
 
-      <Installation />
+      {/* Landing Gallery */}
+      <LandingGallery />
 
       {/* Why Choose Us */}
       <WhyChooseUs />
 
 
-
       {/* scroll effect products*/ }
       <CurtainShowcase />
-
-      {/* Trust Bar - extra top padding allows hero form to overlap beautifully */}
-      <section className="relative z-0 bg-white pt-10 lg:pt-10">
-        <TrustBar />
-      </section>
-
-      {/* Beautiful Curtains Showcase */}
-      <GalleryPreview />
-
-  
-
-      {/* How It Works */}
-      <HowItWorks />
-
-      {/* Testimonials */}
-      <Testimonials />
-
-      {/* Service Areas */}
-      <ServiceAreas />
-
 
       {/* Final CTA */}
       <FinalCTA />

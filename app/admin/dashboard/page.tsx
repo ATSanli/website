@@ -242,23 +242,6 @@ export default function AdminDashboard() {
                     badge="Products"
                   />
 
-                  <AdminShortcut
-                    href="/#appointment"
-                    icon="📝"
-                    title="Quote Form"
-                    description="Open the public appointment form section."
-                    badge="Website"
-                    external
-                  />
-
-                  <AdminShortcut
-                    href="/"
-                    icon="🌐"
-                    title="Public Website"
-                    description="Preview the live homepage experience."
-                    badge="Preview"
-                    external
-                  />
                 </div>
               </div>
 
