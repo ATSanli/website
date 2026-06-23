@@ -18,7 +18,7 @@ const company = [
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
   { label: 'Reviews', href: '#testimonials' },
-  { label: 'Service Areas', href: '#service-areas' },
+  { label: 'Service Areas', href: '/ServiceAreas' },
 ];
 
 export default function Footer() {
