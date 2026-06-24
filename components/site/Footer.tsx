@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { siteConfig } from '@/lib/config';
 
+
 const googleReviewsUrl = 'https://share.google/MW7IOZzkAYFRDyzJ8';
 const instagramUrl =
   'https://www.instagram.com/eblindstorecom?igsh=NGE5b3gzbjdheWFq';
@@ -75,21 +76,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr] lg:py-16">
           {/* Brand */}
           <div>
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C99A3E] font-serif text-xl font-bold text-white shadow-[0_14px_30px_rgba(201,154,62,0.25)]">
-                E
-              </div>
+            <div className="leading-none">
+              <img
+                src="/images/eblindstore-logo.png"
+                alt="EBlind Store Chicago"
+                className="h-11 w-auto object-contain sm:h-16"
+              />
+            </div>
 
-              <div>
-                <h3 className="font-serif text-2xl font-bold leading-none text-white">
-                  {siteConfig.brandName || 'EBlind Store'}
-                </h3>
-
-                <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[#C99A3E]">
-                  Chicago
-                </p>
-              </div>
-            </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
               Premium window treatments with personalized service, custom
@@ -245,25 +239,38 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-center text-xs text-white/50 sm:flex-row">
-          <p>
-            © {currentYear} {siteConfig.businessName || 'EBlind Store Chicago'}.
-            All rights reserved.
-          </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span>Designed by</span>
-
-            <a
-              href={setraWhatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-extrabold uppercase tracking-[0.16em] text-[#C99A3E] transition hover:text-white"
-            >
-              SETRA
-            </a>
-          </div>
+        
+      <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-center text-xs text-white/50 sm:flex-row">
+        {/* Left: Payment Logos */}
+        <div className="flex w-full justify-center sm:w-auto sm:justify-start">
+          <img
+            src="/images/visa-mastercard.png"
+            alt="Visa and Mastercard accepted"
+            className="h-8 w-auto object-contain opacity-80"
+          />
         </div>
+
+        {/* Center: Copyright */}
+        <p className="w-full text-center sm:w-auto">
+          © {currentYear} {siteConfig.businessName || 'EBlind Store Chicago'}.
+          All rights reserved.
+        </p>
+
+        {/* Right: Designed by */}
+        <div className="flex w-full flex-wrap items-center justify-center gap-2 sm:w-auto sm:justify-end">
+          <span>Designed by</span>
+
+          <a
+            href={setraWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-extrabold uppercase tracking-[0.16em] text-[#C99A3E] transition hover:text-white"
+          >
+            SETRA
+          </a>
+        </div>
+      </div>
       </div>
     </footer>
   );

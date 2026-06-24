@@ -211,7 +211,7 @@ export default function Header() {
               <img
                 src="/images/eblindstore-logo.png"
                 alt="EBlind Store Chicago"
-                className="h-11 w-auto object-contain sm:h-12"
+                className="h-11 w-auto object-contain sm:h-15"
               />
             </div>
           </Link>
@@ -321,7 +321,7 @@ export default function Header() {
             <button
               type="button"
               onClick={scrollToAppointment}
-              className="rounded-full bg-[#C99A3E] px-6 py-3 text-sm font-extrabold uppercase tracking-[0.1em] text-white shadow-[0_16px_35px_rgba(201,154,62,0.24)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#082A55] hover:shadow-[0_20px_45px_rgba(8,42,85,0.28)]"
+              className="rounded-full bg-[#C99A3E] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.1em] text-white shadow-[0_16px_35px_rgba(201,154,62,0.24)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#082A55] hover:shadow-[0_20px_45px_rgba(8,42,85,0.28)]"
             >
               Free Consultation
             </button>
@@ -329,7 +329,7 @@ export default function Header() {
             <a
               href={phoneHref}
               onClick={handlePhoneClick}
-              className="group inline-flex items-center gap-3 rounded-full border border-[#E6E1D8] bg-white px-4 py-2.5 text-sm font-bold text-[#082A55] shadow-sm transition duration-300 hover:border-[#C99A3E]/60 hover:bg-[#F7F2EA]"
+              className="group inline-flex items-center gap-3 rounded-full border border-[#E6E1D8] bg-white px-3 py-1.5 text-sm font-bold text-[#082A55] shadow-sm transition duration-300 hover:border-[#C99A3E]/60 hover:bg-[#F7F2EA]"
               title="Call us"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2EA] text-sm transition group-hover:bg-[#082A55] group-hover:text-white">
