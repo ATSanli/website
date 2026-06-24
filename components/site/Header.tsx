@@ -18,19 +18,22 @@ type PrimaryNavigationItem = {
   href: string;
 };
 
-function getCategoryHref(category: { slug: string; name: string }) {
-  const slug = category.slug.toLowerCase();
+const getCategoryHref = (category: CatalogCategory) => {
+  const slug = category.slug?.toLowerCase() || '';
+  const name = category.name?.toLowerCase() || '';
 
-  if (slug === 'blinds' || slug.startsWith('blinds-')) return '/blinds';
-  if (slug === 'shades' || slug.startsWith('shades-')) return '/shades';
-  if (slug === 'curtains' || slug.startsWith('curtains-')) return '/curtains';
-  if (slug === 'drapery' || slug.startsWith('drapery-')) return '/drapery';
-  if (slug === 'motorization' || slug.startsWith('motorization-')) {
+  const key = `${name} ${slug}`;
+
+  if (key.includes('blind')) return '/blinds';
+  if (key.includes('shade')) return '/shades';
+  if (key.includes('curtain')) return '/curtains';
+  if (key.includes('drapery')) return '/drapery';
+  if (key.includes('motorization') || key.includes('motorized')) {
     return '/motorization';
   }
 
   return `/products/${category.slug}`;
-}
+};
 
 function compareCatalogCategories(a: CatalogCategory, b: CatalogCategory) {
   const aSortOrder = a.sortOrder ?? Number.POSITIVE_INFINITY;
@@ -204,18 +207,12 @@ export default function Header() {
               setIsProductsOpen(false);
             }}
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#082A55] via-[#062347] to-[#041B38] font-serif text-xl font-bold text-white shadow-[0_14px_32px_rgba(8,42,85,0.24)] transition duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
-              E
-            </div>
-
             <div className="leading-none">
-              <p className="font-serif text-2xl font-bold tracking-[-0.03em] text-[#082A55]">
-                EBlind<span className="text-[#C99A3E]">.</span>
-              </p>
-
-              <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-                Chicago
-              </p>
+              <img
+                src="/images/eblindstore-logo.png"
+                alt="EBlind Store Chicago"
+                className="h-11 w-auto object-contain sm:h-12"
+              />
             </div>
           </Link>
 

@@ -3,6 +3,14 @@
 import Link from 'next/link';
 import { siteConfig } from '@/lib/config';
 
+const googleReviewsUrl = 'https://share.google/MW7IOZzkAYFRDyzJ8';
+const instagramUrl =
+  'https://www.instagram.com/eblindstorecom?igsh=NGE5b3gzbjdheWFq';
+
+const businessPhone = '+13129989594';
+const businessWhatsappUrl = 'https://wa.me/13129989594';
+const setraWhatsappUrl = 'https://wa.me/905069843195';
+
 const services = [
   { label: 'Blinds', href: '/blinds' },
   { label: 'Shades', href: '/shades' },
@@ -14,20 +22,44 @@ const services = [
 
 const company = [
   { label: 'Home', href: '/' },
+  { label: 'Inspiration', href: '/inspiration' },
   { label: 'Gallery', href: '/gallery' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'About Us', href: '/aboutus' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
-  { label: 'Reviews', href: '#testimonials' },
   { label: 'Service Areas', href: '/ServiceAreas' },
+];
+
+const socialLinks = [
+  {
+    label: 'Google',
+    href: googleReviewsUrl,
+    icon: 'G',
+    className: 'hover:border-[#4285F4] hover:bg-[#4285F4]',
+  },
+  {
+    label: 'Instagram',
+    href: instagramUrl,
+    icon: 'IG',
+    className: 'hover:border-[#E4405F] hover:bg-[#E4405F]',
+  },
+  {
+    label: 'WhatsApp',
+    href: businessWhatsappUrl,
+    icon: 'WA',
+    className: 'hover:border-[#25D366] hover:bg-[#25D366]',
+  },
+  {
+    label: 'Call',
+    href: `tel:${businessPhone}`,
+    icon: '☎',
+    className: 'hover:border-[#C99A3E] hover:bg-[#C99A3E]',
+  },
 ];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-
-  const scrollToAppointment = () => {
-    const element = document.getElementById('appointment');
-    element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
 
   return (
     <footer className="relative overflow-hidden bg-[#041B38] text-white">
@@ -39,9 +71,6 @@ export default function Footer() {
       </div>
 
       <div className="container-max relative z-10">
-        
-        
-
         {/* Main Footer */}
         <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr] lg:py-16">
           {/* Brand */}
@@ -78,6 +107,35 @@ export default function Footer() {
                 </span>
               ))}
             </div>
+
+            {/* Social Media */}
+            <div className="mt-7">
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
+                Follow & Contact
+              </p>
+
+              <div className="flex flex-wrap gap-3">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target={
+                      social.href.startsWith('http') ? '_blank' : undefined
+                    }
+                    rel={
+                      social.href.startsWith('http')
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    aria-label={social.label}
+                    title={social.label}
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-xs font-extrabold uppercase text-white transition ${social.className}`}
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Services */}
@@ -98,10 +156,24 @@ export default function Footer() {
                   Phone
                 </p>
                 <a
-                  href={`tel:${siteConfig.phone}`}
+                  href={`tel:${businessPhone}`}
                   className="font-semibold text-white transition hover:text-[#C99A3E]"
                 >
                   {siteConfig.phone}
+                </a>
+              </div>
+
+              <div>
+                <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
+                  WhatsApp
+                </p>
+                <a
+                  href={businessWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-white transition hover:text-[#25D366]"
+                >
+                  Start WhatsApp Chat
                 </a>
               </div>
 
@@ -136,17 +208,6 @@ export default function Footer() {
                   </p>
                 </div>
               )}
-            </div>
-
-            <div className="mt-6 flex gap-3">
-              {['f', 'ig', 'in'].map((social) => (
-                <span
-                  key={social}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/10 text-xs font-bold uppercase text-white transition hover:border-[#C99A3E] hover:bg-[#C99A3E]"
-                >
-                  {social}
-                </span>
-              ))}
             </div>
           </div>
         </div>
@@ -190,13 +251,17 @@ export default function Footer() {
             All rights reserved.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-5">
-            <Link href="/privacy" className="transition hover:text-white">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="transition hover:text-white">
-              Terms of Service
-            </Link>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span>Designed by</span>
+
+            <a
+              href={setraWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-extrabold uppercase tracking-[0.16em] text-[#C99A3E] transition hover:text-white"
+            >
+              SETRA
+            </a>
           </div>
         </div>
       </div>
