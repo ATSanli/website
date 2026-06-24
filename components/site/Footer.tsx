@@ -34,6 +34,7 @@ const company = [
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
   { label: 'Service Areas', href: '/ServiceAreas' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 const socialLinks = [
