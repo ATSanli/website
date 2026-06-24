@@ -11,6 +11,10 @@ const instagramUrl =
 const businessPhone = '+13129989594';
 const businessWhatsappUrl = 'https://wa.me/13129989594';
 const setraWhatsappUrl = 'https://wa.me/905069843195';
+const houzzUrl = 'https://www.houzz.com/professionals/window-treatments/eblindstore-by-mesut-bozkus-pfvwus-pf~1481044443';
+const YouTubeUrl = 'https://www.youtube.com/channel/UC4p25VSjeOtktg13nzzGn8Q';
+const xUrl = 'https://twitter.com/eblindstore';
+const FacebookUrl = 'https://www.facebook.com/eblindstorecom';
 
 const services = [
   { label: 'Blinds', href: '/blinds' },
@@ -56,6 +60,30 @@ const socialLinks = [
     href: `tel:${businessPhone}`,
     icon: '☎',
     className: 'hover:border-[#C99A3E] hover:bg-[#C99A3E]',
+  },
+  {
+    label: 'Houzz',
+    href: houzzUrl,
+    icon: 'H',
+    className: 'hover:border-[#4CAF50] hover:bg-[#4CAF50]',
+  },
+  {
+    label: 'YouTube',
+    href: YouTubeUrl,
+    icon: 'Y',
+    className: 'hover:border-[#FF0000] hover:bg-[#FF0000]',
+  },
+  {
+    label: 'X',
+    href: xUrl,
+    icon: 'X',
+    className: 'hover:border-[#000000] hover:bg-[#000000]',
+  },
+  {
+    label: 'Facebook',
+    href: FacebookUrl,
+    icon: 'F',
+    className: 'hover:border-[#1877F2] hover:bg-[#1877F2]',
   },
 ];
 
@@ -105,7 +133,10 @@ export default function Footer() {
             {/* Social Media */}
             <div className="mt-7">
               <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
-                Follow & Contact
+                Follow & Contact & Social Media
+              </p>
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
+                (Click to open in new tab)
               </p>
 
               <div className="flex flex-wrap gap-3">
