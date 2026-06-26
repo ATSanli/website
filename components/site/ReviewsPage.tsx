@@ -27,14 +27,6 @@ const reviews: ReviewItem[] = [
     text: 'Excellent Person, Reliably, Good character. Best Effort, Perfect job!!',
   },
   {
-    name: 'Gunay Maher',
-    source: 'Google',
-    rating: '5/5',
-    date: '3 weeks ago',
-    badge: 'New',
-    text: '⭐⭐⭐⭐⭐',
-  },
-  {
     name: 'Roberto Carlos Lopez',
     source: 'Google',
     rating: '5/5',
@@ -50,14 +42,6 @@ const reviews: ReviewItem[] = [
     text: 'They understood our concept perfectly and delivered window treatments that match the style and ambiance of our space. Professional, efficient, and great quality work. We’re very satisfied with the final result.',
   },
   {
-    name: 'Sylwia Potoczny',
-    source: 'Google',
-    rating: '5/5',
-    date: '3 weeks ago',
-    badge: 'New',
-    text: 'Mesut was very responsive and professional — he installed my blinds beautifully! Very happy with my window treatments!',
-  },
-  {
     name: 'Rachel Zuniga',
     source: 'Google',
     rating: '5/5',
@@ -70,13 +54,6 @@ const reviews: ReviewItem[] = [
     rating: '5/5',
     date: 'a month ago',
     text: 'Great job',
-  },
-  {
-    name: 'Nancy Ward',
-    source: 'Google',
-    rating: '5/5',
-    date: 'a month ago',
-    text: 'Excellent customer service! Installation of blinds were flawless. Highly recommend this company.',
   },
 
   // Thumbtack Reviews
