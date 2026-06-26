@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { siteConfig } from '@/lib/config';
-
+import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FcGoogle } from 'react-icons/fc';
 
 const googleReviewsUrl = 'https://share.google/MW7IOZzkAYFRDyzJ8';
 const instagramUrl =
@@ -11,9 +12,6 @@ const instagramUrl =
 const businessPhone = '+13129989594';
 const businessWhatsappUrl = 'https://wa.me/13129989594';
 const setraWhatsappUrl = 'https://wa.me/905069843195';
-const houzzUrl = 'https://www.houzz.com/professionals/window-treatments/eblindstore-by-mesut-bozkus-pfvwus-pf~1481044443';
-const YouTubeUrl = 'https://www.youtube.com/channel/UC4p25VSjeOtktg13nzzGn8Q';
-const xUrl = 'https://twitter.com/eblindstore';
 const FacebookUrl = 'https://www.facebook.com/eblindstorecom';
 
 const services = [
@@ -41,49 +39,25 @@ const socialLinks = [
   {
     label: 'Google',
     href: googleReviewsUrl,
-    icon: 'G',
-    className: 'hover:border-[#4285F4] hover:bg-[#4285F4]',
+    icon: FcGoogle,
+    className: 'hover:border-[#4285F4] hover:bg-white',
   },
   {
     label: 'Instagram',
     href: instagramUrl,
-    icon: 'IG',
+    icon: FaInstagram,
     className: 'hover:border-[#E4405F] hover:bg-[#E4405F]',
   },
   {
     label: 'WhatsApp',
     href: businessWhatsappUrl,
-    icon: 'WA',
+    icon: FaWhatsapp,
     className: 'hover:border-[#25D366] hover:bg-[#25D366]',
-  },
-  {
-    label: 'Call',
-    href: `tel:${businessPhone}`,
-    icon: '☎',
-    className: 'hover:border-[#C99A3E] hover:bg-[#C99A3E]',
-  },
-  {
-    label: 'Houzz',
-    href: houzzUrl,
-    icon: 'H',
-    className: 'hover:border-[#4CAF50] hover:bg-[#4CAF50]',
-  },
-  {
-    label: 'YouTube',
-    href: YouTubeUrl,
-    icon: 'Y',
-    className: 'hover:border-[#FF0000] hover:bg-[#FF0000]',
-  },
-  {
-    label: 'X',
-    href: xUrl,
-    icon: 'X',
-    className: 'hover:border-[#000000] hover:bg-[#000000]',
   },
   {
     label: 'Facebook',
     href: FacebookUrl,
-    icon: 'F',
+    icon: FaFacebookF,
     className: 'hover:border-[#1877F2] hover:bg-[#1877F2]',
   },
 ];
@@ -141,25 +115,23 @@ export default function Footer() {
               </p>
 
               <div className="flex flex-wrap gap-3">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target={
-                      social.href.startsWith('http') ? '_blank' : undefined
-                    }
-                    rel={
-                      social.href.startsWith('http')
-                        ? 'noopener noreferrer'
-                        : undefined
-                    }
-                    aria-label={social.label}
-                    title={social.label}
-                    className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-xs font-extrabold uppercase text-white transition ${social.className}`}
-                  >
-                    {social.icon}
-                  </a>
-                ))}
+                {socialLinks.map((social) => {
+                  const Icon = social.icon;
+
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target={social.href.startsWith('http') ? '_blank' : undefined}
+                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      aria-label={social.label}
+                      title={social.label}
+                      className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-xl text-white transition hover:-translate-y-0.5 ${social.className}`}
+                    >
+                      <Icon />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -238,6 +210,50 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Our Partners */}
+        <div className="rounded-[1.8rem] border border-white/10 bg-white/[0.06] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.15)] backdrop-blur">
+          <div className="mb-6 text-center">
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
+              Our Partners
+            </p>
+
+            <h3 className="font-serif text-2xl font-bold text-white sm:text-3xl">
+              Trusted Brands We Work With
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+  {
+    name: 'Somfy',
+    image: '/images/partners/somfy.png',
+    logoClass: 'max-h-20 scale-[2.2]',
+  },
+  {
+    name: 'Coulisse',
+    image: '/images/partners/coulisse.png',
+    logoClass: 'max-h-20 scale-[2.1]',
+  },
+  {
+    name: 'Carole Fabrics',
+    image: '/images/partners/carolegabrics.png',
+    logoClass: 'max-h-16 scale-100',
+  },
+].map((partner) => (
+  <div
+    key={partner.name}
+    className="group flex h-28 items-center justify-center overflow-hidden rounded-[1.4rem] border border-white/10 bg-white px-6 shadow-[0_14px_35px_rgba(0,0,0,0.12)] transition duration-300 hover:-translate-y-1 hover:border-[#C99A3E]/60 hover:shadow-[0_22px_55px_rgba(0,0,0,0.20)]"
+  >
+    <img
+      src={partner.image}
+      alt={partner.name}
+      className={`w-auto max-w-[220px] object-contain transition duration-300 group-hover:scale-[1.05] ${partner.logoClass}`}
+    />
+  </div>
+))}
+          </div>
+        </div>        
+
         {/* Hours */}
         <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.06] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.15)] backdrop-blur">
           <div className="grid grid-cols-1 gap-4 text-center sm:grid-cols-3">
@@ -282,6 +298,7 @@ export default function Footer() {
             className="h-8 w-auto object-contain opacity-80"
           />
         </div>
+        
 
         {/* Center: Copyright */}
         <p className="w-full text-center sm:w-auto">
