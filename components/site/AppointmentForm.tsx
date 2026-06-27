@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import DatePicker from 'react-datepicker';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+
 import { appointmentFormSchema, AppointmentFormData } from '@/lib/validations';
 import { trackConsultationRequest } from '@/lib/tracking';
 import Button from '@/components/ui/Button';
@@ -10,7 +12,6 @@ import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
 import Textarea from '@/components/ui/Textarea';
 import Card from '@/components/ui/Card';
-import DatePicker from 'react-datepicker';
 
 const appointmentTimes = [
   { value: 'Morning: 9 AM – 12 PM', label: 'Morning: 9 AM – 12 PM' },
@@ -53,6 +54,52 @@ export default function AppointmentForm({
     resolver: zodResolver(appointmentFormSchema),
   });
 
+  const isCompact =
+    variant === 'mini' || variant === 'hero' || variant === 'compact';
+
+  const parseUSDate = (value?: string | null) => {
+    if (!value) return null;
+
+    if (value.includes('/')) {
+      const [month, day, year] = value.split('/').map(Number);
+
+      if (!month || !day || !year) return null;
+
+      const date = new Date(year, month - 1, day);
+      date.setHours(0, 0, 0, 0);
+
+      if (Number.isNaN(date.getTime())) return null;
+
+      return date;
+    }
+
+    if (value.includes('-')) {
+      const [year, month, day] = value.split('-').map(Number);
+
+      if (!month || !day || !year) return null;
+
+      const date = new Date(year, month - 1, day);
+      date.setHours(0, 0, 0, 0);
+
+      if (Number.isNaN(date.getTime())) return null;
+
+      return date;
+    }
+
+    return null;
+  };
+
+  const formatUSDate = (date: Date) => {
+    const cleanDate = new Date(date);
+    cleanDate.setHours(0, 0, 0, 0);
+
+    const month = String(cleanDate.getMonth() + 1).padStart(2, '0');
+    const day = String(cleanDate.getDate()).padStart(2, '0');
+    const year = cleanDate.getFullYear();
+
+    return `${month}/${day}/${year}`;
+  };
+
   const onSubmit = async (data: AppointmentFormData) => {
     if (data.honeypot) {
       setSubmitted(true);
@@ -83,7 +130,9 @@ export default function AppointmentForm({
       reset();
       onSuccess?.();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred. Please try again.');
+      setError(
+        err instanceof Error ? err.message : 'An error occurred. Please try again.'
+      );
       setIsLoading(false);
     }
   };
@@ -92,37 +141,18 @@ export default function AppointmentForm({
     return (
       <div className="py-8 text-center">
         <div className="mb-3 text-4xl">✅</div>
-        <h3 className="mb-2 font-serif text-2xl font-bold text-[#082A55]">Thank You!</h3>
+
+        <h3 className="mb-2 font-serif text-2xl font-bold text-[#082A55]">
+          Thank You!
+        </h3>
+
         <p className="mx-auto max-w-sm text-sm leading-6 text-[#64748B]">
-          Your consultation request has been received. Our team will contact you soon.
+          Your consultation request has been received. Our team will contact you
+          soon.
         </p>
       </div>
     );
   }
-
-  const isCompact = variant === 'mini' || variant === 'hero' || variant === 'compact';
-
-  const parseUSDate = (value?: string | null) => {
-    if (!value) return null;
-
-    const [month, day, year] = value.split('/').map(Number);
-
-    if (!month || !day || !year) return null;
-
-    const date = new Date(year, month - 1, day);
-
-    if (Number.isNaN(date.getTime())) return null;
-
-    return date;
-  };
-
-  const formatUSDate = (date: Date) => {
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const year = date.getFullYear();
-
-    return `${month}/${day}/${year}`;
-  };
 
   if (isCompact) {
     const inputClass =
@@ -130,6 +160,7 @@ export default function AppointmentForm({
 
     const selectClass =
       'h-11 w-full rounded-lg border border-[#E6E1D8] bg-white px-3 text-xs font-medium leading-normal text-[#0F172A] outline-none transition focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10';
+
     const textareaClass =
       'min-h-[54px] w-full resize-none rounded-lg border border-[#E6E1D8] bg-white px-3 py-2 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10';
 
@@ -145,30 +176,65 @@ export default function AppointmentForm({
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
-            <input {...register('firstName')} placeholder="First Name" className={inputClass} />
-            {errors.firstName?.message && <p className={errorClass}>{errors.firstName.message}</p>}
+            <input
+              {...register('firstName')}
+              placeholder="First Name"
+              className={inputClass}
+            />
+
+            {errors.firstName?.message && (
+              <p className={errorClass}>{errors.firstName.message}</p>
+            )}
           </div>
 
           <div>
-            <input {...register('lastName')} placeholder="Last Name" className={inputClass} />
-            {errors.lastName?.message && <p className={errorClass}>{errors.lastName.message}</p>}
+            <input
+              {...register('lastName')}
+              placeholder="Last Name"
+              className={inputClass}
+            />
+
+            {errors.lastName?.message && (
+              <p className={errorClass}>{errors.lastName.message}</p>
+            )}
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
-            <input {...register('phone')} type="tel" placeholder="Phone" className={inputClass} />
-            {errors.phone?.message && <p className={errorClass}>{errors.phone.message}</p>}
+            <input
+              {...register('phone')}
+              type="tel"
+              placeholder="Phone"
+              className={inputClass}
+            />
+
+            {errors.phone?.message && (
+              <p className={errorClass}>{errors.phone.message}</p>
+            )}
           </div>
 
           <div>
-            <input {...register('email')} type="email" placeholder="Email" className={inputClass} />
-            {errors.email?.message && <p className={errorClass}>{errors.email.message}</p>}
+            <input
+              {...register('email')}
+              type="email"
+              placeholder="Email"
+              className={inputClass}
+            />
+
+            {errors.email?.message && (
+              <p className={errorClass}>{errors.email.message}</p>
+            )}
           </div>
         </div>
 
         <div>
-          <input {...register('streetAddress')} placeholder="Street Address" className={inputClass} />
+          <input
+            {...register('streetAddress')}
+            placeholder="Street Address"
+            className={inputClass}
+          />
+
           {errors.streetAddress?.message && (
             <p className={errorClass}>{errors.streetAddress.message}</p>
           )}
@@ -176,13 +242,27 @@ export default function AppointmentForm({
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
-            <input {...register('city')} placeholder="City" className={inputClass} />
-            {errors.city?.message && <p className={errorClass}>{errors.city.message}</p>}
+            <input
+              {...register('city')}
+              placeholder="City"
+              className={inputClass}
+            />
+
+            {errors.city?.message && (
+              <p className={errorClass}>{errors.city.message}</p>
+            )}
           </div>
 
           <div>
-            <input {...register('zipCode')} placeholder="ZIP" className={inputClass} />
-            {errors.zipCode?.message && <p className={errorClass}>{errors.zipCode.message}</p>}
+            <input
+              {...register('zipCode')}
+              placeholder="ZIP"
+              className={inputClass}
+            />
+
+            {errors.zipCode?.message && (
+              <p className={errorClass}>{errors.zipCode.message}</p>
+            )}
           </div>
         </div>
 
@@ -193,16 +273,25 @@ export default function AppointmentForm({
               control={control}
               render={({ field }) => (
                 <DatePicker
+                  name={field.name}
                   selected={parseUSDate(field.value)}
-                  onChange={(date) => {
+                  onChange={(date: Date | null) => {
                     field.onChange(date ? formatUSDate(date) : '');
                   }}
+                  onSelect={(date: Date | null) => {
+                    field.onChange(date ? formatUSDate(date) : '');
+                  }}
+                  onBlur={field.onBlur}
                   dateFormat="MM/dd/yyyy"
                   placeholderText="MM/DD/YYYY"
-                  minDate={new Date()}
                   className={inputClass}
                   wrapperClassName="w-full"
                   autoComplete="off"
+                  shouldCloseOnSelect
+                  showPopperArrow={false}
+                  popperPlacement="bottom-start"
+                  calendarStartDay={0}
+        
                 />
               )}
             />
@@ -213,16 +302,22 @@ export default function AppointmentForm({
           </div>
 
           <div>
-            <select {...register('preferredTime')} className={selectClass} defaultValue="">
+            <select
+              {...register('preferredTime')}
+              className={selectClass}
+              defaultValue=""
+            >
               <option value="" disabled>
                 Preferred Time
               </option>
+
               {appointmentTimes.map((time) => (
                 <option key={time.value} value={time.value}>
                   {time.label}
                 </option>
               ))}
             </select>
+
             {errors.preferredTime?.message && (
               <p className={errorClass}>{errors.preferredTime.message}</p>
             )}
@@ -230,16 +325,22 @@ export default function AppointmentForm({
         </div>
 
         <div>
-          <select {...register('productInterest')} className={selectClass} defaultValue="">
+          <select
+            {...register('productInterest')}
+            className={selectClass}
+            defaultValue=""
+          >
             <option value="" disabled>
               Product Interest
             </option>
+
             {productInterests.map((item) => (
               <option key={item.value} value={item.value}>
                 {item.label}
               </option>
             ))}
           </select>
+
           {errors.productInterest?.message && (
             <p className={errorClass}>{errors.productInterest.message}</p>
           )}
@@ -267,7 +368,11 @@ export default function AppointmentForm({
           disabled={isLoading}
           className="mt-1 h-10 w-full rounded-lg bg-[#082A55] px-4 text-xs font-bold uppercase tracking-[0.08em] text-white shadow-lg shadow-[#082A55]/20 transition hover:bg-[#041B38] disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {isLoading ? 'Sending...' : typeof submitLabel === 'string' ? submitLabel : 'Request Free Quote'}
+          {isLoading
+            ? 'Sending...'
+            : typeof submitLabel === 'string'
+              ? submitLabel
+              : 'Request Free Quote'}
         </button>
       </form>
     );
@@ -276,7 +381,10 @@ export default function AppointmentForm({
   return (
     <Card elevated>
       <div className="p-8">
-        <h3 className="mb-2 text-3xl font-bold text-primary">Book Your Free Consultation</h3>
+        <h3 className="mb-2 text-3xl font-bold text-primary">
+          Book Your Free Consultation
+        </h3>
+
         <p className="mb-8 text-muted">
           Tell us about your project and choose your preferred appointment date.
         </p>
@@ -295,6 +403,7 @@ export default function AppointmentForm({
               placeholder="John"
               error={errors.firstName?.message}
             />
+
             <Input
               {...register('lastName')}
               label="Last Name"
@@ -311,6 +420,7 @@ export default function AppointmentForm({
               placeholder="+1 (312) 555-0123"
               error={errors.phone?.message}
             />
+
             <Input
               {...register('email')}
               label="Email Address"
@@ -334,6 +444,7 @@ export default function AppointmentForm({
               placeholder="Chicago"
               error={errors.city?.message}
             />
+
             <Input
               {...register('zipCode')}
               label="ZIP Code"
@@ -342,35 +453,53 @@ export default function AppointmentForm({
             />
           </div>
 
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-primary">
-              Preferred Date
-            </label>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-primary">
+                Preferred Date
+              </label>
 
-            <Controller
-              name="preferredDate"
-              control={control}
-              render={({ field }) => (
+              <Controller
+                name="preferredDate"
+                control={control}
+                render={({ field }) => (
                 <DatePicker
+                  name={field.name}
                   selected={parseUSDate(field.value)}
-                  onChange={(date) => {
+                  onChange={(date: Date | null) => {
                     field.onChange(date ? formatUSDate(date) : '');
                   }}
+                  onSelect={(date: Date | null) => {
+                    field.onChange(date ? formatUSDate(date) : '');
+                  }}
+                  onBlur={field.onBlur}
                   dateFormat="MM/dd/yyyy"
                   placeholderText="MM/DD/YYYY"
-                  minDate={new Date()}
-                  className="h-12 w-full rounded-lg border border-[#E6E1D8] bg-white px-4 text-sm text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10"
+                  className={inputClass}
                   wrapperClassName="w-full"
                   autoComplete="off"
+                  shouldCloseOnSelect
+                  showPopperArrow={false}
+                  popperPlacement="bottom-start"
+                  calendarStartDay={0}
+                  
                 />
+                )}
+              />
+
+              {errors.preferredDate?.message && (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.preferredDate.message}
+                </p>
               )}
+            </div>
+
+            <Select
+              {...register('preferredTime')}
+              label="Preferred Time"
+              options={appointmentTimes}
+              error={errors.preferredTime?.message}
             />
- 
-            {errors.preferredDate?.message && (
-              <p className="mt-1 text-sm text-red-600">
-                {errors.preferredDate.message}
-              </p>
-            )}
           </div>
 
           <Select
@@ -396,7 +525,9 @@ export default function AppointmentForm({
           />
 
           <Button type="submit" fullWidth size="lg" loading={isLoading}>
-            {typeof submitLabel === 'string' ? submitLabel : 'Request Appointment'}
+            {typeof submitLabel === 'string'
+              ? submitLabel
+              : 'Request Appointment'}
           </Button>
         </form>
       </div>
