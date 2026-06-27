@@ -475,7 +475,7 @@ export default function AppointmentForm({
                   onBlur={field.onBlur}
                   dateFormat="MM/dd/yyyy"
                   placeholderText="MM/DD/YYYY"
-                  className={inputClass}
+                  className="h-12 w-full rounded-lg border border-[#E6E1D8] bg-white px-4 text-sm text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10"
                   wrapperClassName="w-full"
                   autoComplete="off"
                   shouldCloseOnSelect
