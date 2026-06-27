@@ -7,10 +7,9 @@ type GalleryItem = {
   title: string;
   category?: string | null;
   imageUrl?: string | null;
-  cloudinaryPublicId?: string | null;
-  sortOrder: number;
-  isFeatured: boolean;
-  isActive: boolean;
+  sortOrder?: number | null;
+  isActive?: boolean;
+  isFeatured?: boolean;
 };
 
 type SolutionItem = {
@@ -106,13 +105,7 @@ const solutions: SolutionItem[] = [
 const getGalleryImageUrl = (item?: GalleryItem) => {
   if (!item) return null;
 
-  return (
-    item.imageUrl ||
-    item.secureUrl ||
-    item.url ||
-    item.image ||
-    null
-  );
+  return item.imageUrl || null;
 };
 
 const getGalleryOrder = (item: GalleryItem) => {
@@ -129,7 +122,7 @@ export default function LandingGallery() {
   useEffect(() => {
     const fetchGallery = async () => {
       try {
-        const res = await fetch('/api/gallery');
+        const res = await fetch('/api/gallery?limit=10');
 
         if (!res.ok) {
           throw new Error('Failed to fetch gallery.');
