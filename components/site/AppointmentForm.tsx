@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { appointmentFormSchema, AppointmentFormData } from '@/lib/validations';
 import { trackConsultationRequest } from '@/lib/tracking';
@@ -10,6 +10,7 @@ import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
 import Textarea from '@/components/ui/Textarea';
 import Card from '@/components/ui/Card';
+import DatePicker from 'react-datepicker';
 
 const appointmentTimes = [
   { value: 'Morning: 9 AM – 12 PM', label: 'Morning: 9 AM – 12 PM' },
@@ -45,6 +46,7 @@ export default function AppointmentForm({
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
     reset,
   } = useForm<AppointmentFormData>({
@@ -99,6 +101,28 @@ export default function AppointmentForm({
   }
 
   const isCompact = variant === 'mini' || variant === 'hero' || variant === 'compact';
+
+  const parseUSDate = (value?: string | null) => {
+    if (!value) return null;
+
+    const [month, day, year] = value.split('/').map(Number);
+
+    if (!month || !day || !year) return null;
+
+    const date = new Date(year, month - 1, day);
+
+    if (Number.isNaN(date.getTime())) return null;
+
+    return date;
+  };
+
+  const formatUSDate = (date: Date) => {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+
+    return `${month}/${day}/${year}`;
+  };
 
   if (isCompact) {
     const inputClass =
@@ -164,7 +188,25 @@ export default function AppointmentForm({
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
-            <input {...register('preferredDate')} type="date" className={inputClass} />
+            <Controller
+              name="preferredDate"
+              control={control}
+              render={({ field }) => (
+                <DatePicker
+                  selected={parseUSDate(field.value)}
+                  onChange={(date) => {
+                    field.onChange(date ? formatUSDate(date) : '');
+                  }}
+                  dateFormat="MM/dd/yyyy"
+                  placeholderText="MM/DD/YYYY"
+                  minDate={new Date()}
+                  className={inputClass}
+                  wrapperClassName="w-full"
+                  autoComplete="off"
+                />
+              )}
+            />
+
             {errors.preferredDate?.message && (
               <p className={errorClass}>{errors.preferredDate.message}</p>
             )}
@@ -300,19 +342,35 @@ export default function AppointmentForm({
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Input
-              {...register('preferredDate')}
-              label="Preferred Date"
-              type="date"
-              error={errors.preferredDate?.message}
+          <div>
+            <label className="mb-2 block text-sm font-semibold text-primary">
+              Preferred Date
+            </label>
+
+            <Controller
+              name="preferredDate"
+              control={control}
+              render={({ field }) => (
+                <DatePicker
+                  selected={parseUSDate(field.value)}
+                  onChange={(date) => {
+                    field.onChange(date ? formatUSDate(date) : '');
+                  }}
+                  dateFormat="MM/dd/yyyy"
+                  placeholderText="MM/DD/YYYY"
+                  minDate={new Date()}
+                  className="h-12 w-full rounded-lg border border-[#E6E1D8] bg-white px-4 text-sm text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10"
+                  wrapperClassName="w-full"
+                  autoComplete="off"
+                />
+              )}
             />
-            <Select
-              {...register('preferredTime')}
-              label="Preferred Time"
-              options={appointmentTimes}
-              error={errors.preferredTime?.message}
-            />
+ 
+            {errors.preferredDate?.message && (
+              <p className="mt-1 text-sm text-red-600">
+                {errors.preferredDate.message}
+              </p>
+            )}
           </div>
 
           <Select
