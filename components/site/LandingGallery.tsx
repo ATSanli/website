@@ -1,13 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { getFeaturedGallery } from '@/data/gallery';
 
 type GalleryItem = {
   id: string;
   title: string;
   category?: string | null;
-  imageUrl: string;
+  imageUrl?: string | null;
+  cloudinaryPublicId?: string | null;
+  sortOrder: number;
+  isFeatured: boolean;
+  isActive: boolean;
 };
 
 type SolutionItem = {
@@ -16,7 +19,6 @@ type SolutionItem = {
   icon: string;
   description: string;
   recommended: string;
-
 };
 
 const solutions: SolutionItem[] = [
@@ -27,7 +29,6 @@ const solutions: SolutionItem[] = [
     description:
       'Control your shades effortlessly from your phone, remote, or smart home system.',
     recommended: 'Motorized Roller Shades, Blackout Shades, Drapery Tracks',
-
   },
   {
     number: '02',
@@ -36,7 +37,6 @@ const solutions: SolutionItem[] = [
     description:
       'Enjoy natural light while keeping your home private and comfortable.',
     recommended: 'Light Filtering Shades, Dual Shades, Drapery',
-
   },
   {
     number: '03',
@@ -45,7 +45,6 @@ const solutions: SolutionItem[] = [
     description:
       'Block unwanted light and enjoy deeper, more restful sleep every night.',
     recommended: 'Blackout Shades, Honeycomb Shades, Drapery',
-
   },
   {
     number: '04',
@@ -54,7 +53,6 @@ const solutions: SolutionItem[] = [
     description:
       'Reduce harsh glare on screens and surfaces without losing your view.',
     recommended: 'Solar Shades, Sheer Shades, Roller Shades',
-
   },
   {
     number: '05',
@@ -63,7 +61,6 @@ const solutions: SolutionItem[] = [
     description:
       'Keep your home cooler in summer and warmer in winter while reducing energy costs.',
     recommended: 'Honeycomb Shades, Solar Shades, Cellular Shades',
-
   },
   {
     number: '06',
@@ -72,7 +69,6 @@ const solutions: SolutionItem[] = [
     description:
       'Integrate your window treatments with Alexa, Google Home, or Apple HomeKit.',
     recommended: 'Motorized Shades, Smart Controllers, Automation Systems',
-
   },
   {
     number: '07',
@@ -81,7 +77,6 @@ const solutions: SolutionItem[] = [
     description:
       'Cordless and motorized options for a safer home for your loved ones.',
     recommended: 'Cordless Shades, Motorized Shades, Wandless Options',
-
   },
   {
     number: '08',
@@ -89,7 +84,6 @@ const solutions: SolutionItem[] = [
     icon: 'UV',
     description: 'Protect furniture, floors, and artwork from harsh UV rays.',
     recommended: 'Solar Shades, UV Protective Shades, Window Films',
-  
   },
   {
     number: '09',
@@ -98,7 +92,6 @@ const solutions: SolutionItem[] = [
     description:
       'Elevate your interiors with high-end window treatments tailored to your style.',
     recommended: 'Roman Shades, Designer Fabrics, Custom Drapery',
-
   },
   {
     number: '10',
@@ -107,11 +100,26 @@ const solutions: SolutionItem[] = [
     description:
       'Custom solutions for oversized, tall, or hard-to-reach windows.',
     recommended: 'Motorized Shades, Vertical Shades, Drapery Tracks',
- 
   },
 ];
 
-export default function GalleryPreview() {
+const getGalleryImageUrl = (item?: GalleryItem) => {
+  if (!item) return null;
+
+  return (
+    item.imageUrl ||
+    item.secureUrl ||
+    item.url ||
+    item.image ||
+    null
+  );
+};
+
+const getGalleryOrder = (item: GalleryItem) => {
+  return item.sortOrder ?? 999;
+};
+
+export default function LandingGallery() {
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -130,27 +138,25 @@ export default function GalleryPreview() {
         const data = await res.json();
 
         if (Array.isArray(data?.items) && data.items.length > 0) {
-          setItems(data.items);
+          const orderedItems = data.items
+            .filter((item: GalleryItem) => item.isActive !== false)
+            .filter((item: GalleryItem) => Boolean(getGalleryImageUrl(item)))
+            .sort((a: GalleryItem, b: GalleryItem) => {
+              const orderA = getGalleryOrder(a);
+              const orderB = getGalleryOrder(b);
+
+              if (orderA !== orderB) return orderA - orderB;
+
+              return a.title.localeCompare(b.title);
+            });
+
+          setItems(orderedItems);
           return;
         }
 
-        const fallback = getFeaturedGallery(10).map((item, index) => ({
-          id: item.id || `fallback-${index}`,
-          title: item.title,
-          category: 'Window Treatment',
-          imageUrl: item.imageUrl,
-        }));
-
-        setItems(fallback);
+        setItems([]);
       } catch {
-        const fallback = getFeaturedGallery(10).map((item, index) => ({
-          id: item.id || `fallback-${index}`,
-          title: item.title,
-          category: 'Window Treatment',
-          imageUrl: item.imageUrl,
-        }));
-
-        setItems(fallback);
+        setItems([]);
       } finally {
         setLoading(false);
       }
@@ -181,8 +187,8 @@ export default function GalleryPreview() {
         });
       },
       {
-        threshold: 0.25,
-        rootMargin: '0px 0px -80px 0px',
+        threshold: 0.22,
+        rootMargin: '0px 0px -70px 0px',
       }
     );
 
@@ -194,9 +200,7 @@ export default function GalleryPreview() {
   }, [loading]);
 
   const getImage = (index: number) => {
-    if (items.length === 0) return '/images/hero-blinds-bg.png';
-
-    return items[index % items.length]?.imageUrl || '/images/hero-blinds-bg.png';
+    return getGalleryImageUrl(items[index]) || '/images/hero-blinds-bg.png';
   };
 
   return (
@@ -264,7 +268,9 @@ export default function GalleryPreview() {
                     data-row-id={solution.number}
                     key={solution.number}
                     className={`relative grid grid-cols-1 border-b border-[#E6E1D8] last:border-b-0 lg:h-[330px] ${
-                      reverse ? 'lg:grid-cols-[40%_60%]' : 'lg:grid-cols-[60%_40%]'
+                      reverse
+                        ? 'lg:grid-cols-[40%_60%]'
+                        : 'lg:grid-cols-[60%_40%]'
                     }`}
                   >
                     {/* Desktop side label */}
@@ -283,18 +289,24 @@ export default function GalleryPreview() {
 
                       <div
                         className={`mt-4 flex text-4xl font-light text-[#C99A3E] ${
-                          slideSide === 'left' ? 'justify-start' : 'justify-end'
+                          slideSide === 'left'
+                            ? 'justify-start'
+                            : 'justify-end'
                         }`}
                       >
                         {slideSide === 'left' ? '→' : '←'}
                       </div>
                     </div>
 
-                    {/* Image - exact 50% column */}
+                    {/* Image */}
                     <div
                       className={`relative h-[260px] overflow-hidden bg-[#041B38] transition-all duration-700 ease-out sm:h-[300px] lg:h-full ${
                         reverse ? 'lg:order-2' : 'lg:order-1'
-                      } ${isVisible ? 'translate-x-0 opacity-100' : imageHiddenClass}`}
+                      } ${
+                        isVisible
+                          ? 'translate-x-0 opacity-100'
+                          : imageHiddenClass
+                      }`}
                     >
                       <img
                         src={getImage(index)}
@@ -305,11 +317,15 @@ export default function GalleryPreview() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#041B38]/35 via-transparent to-transparent" />
                     </div>
 
-                    {/* Text - exact 50% column */}
+                    {/* Text */}
                     <div
                       className={`flex h-full min-h-[280px] items-center bg-[#F7F2EA] p-7 text-[#082A55] transition-all duration-700 ease-out sm:p-9 lg:min-h-0 lg:px-8 ${
                         reverse ? 'lg:order-1' : 'lg:order-2'
-                      } ${isVisible ? 'translate-x-0 opacity-100' : textHiddenClass}`}
+                      } ${
+                        isVisible
+                          ? 'translate-x-0 opacity-100'
+                          : textHiddenClass
+                      }`}
                     >
                       <div className="max-w-md">
                         <p className="mb-4 font-serif text-2xl font-bold text-[#C99A3E]">
@@ -339,8 +355,6 @@ export default function GalleryPreview() {
                             {solution.recommended}
                           </p>
                         </div>
-
-
                       </div>
                     </div>
                   </article>
@@ -361,7 +375,10 @@ export default function GalleryPreview() {
                   </h3>
 
                   <p className="mt-1 text-sm text-white/65">
-                    Tell us what matters most to you. We'll recommend the perfect custom window treatment solution for your home and handle everything from consultation to professional installation.
+                    Tell us what matters most to you. We'll recommend the
+                    perfect custom window treatment solution for your home and
+                    handle everything from consultation to professional
+                    installation.
                   </p>
                 </div>
               </div>

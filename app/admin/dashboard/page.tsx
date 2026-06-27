@@ -218,13 +218,7 @@ export default function AdminDashboard() {
                     primary
                   />
 
-                  <AdminShortcut
-                    href="/admin/curtain-showcase"
-                    icon="🪟"
-                    title="Curtain Showcase"
-                    description="Manage homepage curtain animation images."
-                    badge="Homepage"
-                  />
+
 
                   <AdminShortcut
                     href="/admin/gallery"

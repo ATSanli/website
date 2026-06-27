@@ -19,7 +19,7 @@ export default function AdminGalleryPage() {
               </p>
 
               <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#082A55] md:text-4xl">
-                Project Gallery Management
+                Landing & Project Gallery Management
               </h1>
 
               <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64748B]">
@@ -34,7 +34,7 @@ export default function AdminGalleryPage() {
               </p>
 
               <p className="mt-2 text-lg font-bold text-[#082A55]">
-                Project Gallery
+                Landing & Project Gallery Management
               </p>
 
               <p className="mt-2 text-sm leading-6 text-[#64748B]">
