@@ -229,6 +229,14 @@ export default function AdminDashboard() {
                   />
 
                   <AdminShortcut
+                    href="/admin/projects"
+                    icon="🏗️"
+                    title="Our Projects"
+                    description="Create and manage real completed project case studies."
+                    badge="Projects"
+                  />
+
+                  <AdminShortcut
                     href="/admin/catalog"
                     icon="📦"
                     title="Catalog Management"

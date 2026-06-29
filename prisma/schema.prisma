@@ -114,6 +114,28 @@ model GalleryItem {
   updatedAt          DateTime @updatedAt
 }
 
+model Project {
+  id                 String   @id @default(uuid())
+  title              String
+  businessName       String?
+  homeownerName      String?
+  projectType        String?
+  location           String?
+  shortDescription   String?
+  story              String?  @db.Text
+  productUsed        String?
+  imageUrl           String
+  cloudinaryPublicId String?
+  sortOrder          Int      @default(0)
+  isFeatured         Boolean  @default(false)
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@index([isFeatured])
+}
+
 model ProductCategory {
   id                 String    @id @default(uuid())
   name               String

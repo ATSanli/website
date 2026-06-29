@@ -102,7 +102,7 @@ export const navigation = [
   { label: 'Products', href: '/products' },
   { label: 'About Us', href: '/aboutus' },
   { label: 'Reviews', href: '/reviews' },
-  { label: 'Gallery', href: '/gallery' },
+  { label: 'Our Projects', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
   
 ];
