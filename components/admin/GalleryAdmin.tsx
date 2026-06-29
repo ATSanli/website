@@ -456,7 +456,7 @@ export default function GalleryAdmin() {
                   }
                   className="h-4 w-4 accent-[#082A55]"
                 />
-                Featured
+                Kayan Menülere Ekle
               </label>
 
               <label className="flex items-center gap-3 rounded-xl border border-[#E6E1D8] bg-[#F7F2EA] px-4 py-3 text-sm font-semibold text-[#082A55]">
