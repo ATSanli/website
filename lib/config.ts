@@ -12,7 +12,7 @@ export const siteConfig = {
   // Contact Information
   phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || '+1 312 998 9594',
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || 'info@eblindstore.com',
-  address: 'Chicago / Franklin Park area',
+  address: 'CHICAGO/ILLINOIS',
 
   // SEO
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://eblindstore.com',

@@ -382,7 +382,7 @@ export default function GalleryAdmin() {
         <div className="grid grid-cols-3 gap-3">
           <StatCard label="Total" value={items.length} />
           <StatCard label="Active" value={activeCount} />
-          <StatCard label="Featured" value={featuredCount} />
+          <StatCard label="Kayan Menülere Ekle" value={featuredCount} />
         </div>
       </div>
 

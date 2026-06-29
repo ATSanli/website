@@ -192,7 +192,7 @@ export default function Footer() {
                   Service Area
                 </p>
                 <p className="font-semibold text-white">
-                  Chicago & Nearby Suburbs
+                  ILLINOIS / WISCONSIN / INDIANA
                 </p>
               </div>
 
