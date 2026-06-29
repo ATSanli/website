@@ -18,7 +18,26 @@ export async function GET() {
         description: true,
         imageUrl: true,
         sortOrder: true,
-      },
+        isActive: true,
+        targetPage: true,
+        products: {
+          where: {
+            isActive: true,
+          },
+          orderBy: {
+            sortOrder: 'asc',
+          },
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            description: true,
+            imageUrl: true,
+            sortOrder: true,
+            isActive: true,
+          },
+        },
+      }
     });
 
     return NextResponse.json({ categories });

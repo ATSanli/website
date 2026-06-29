@@ -9,15 +9,13 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
 
     const limitParam = searchParams.get('limit');
-    const featuredParam = searchParams.get('featured');
 
     const limit = limitParam ? Number(limitParam) : 10;
-    const onlyFeatured = featuredParam === 'true';
 
     const items = await db.galleryItem.findMany({
       where: {
         isActive: true,
-        ...(onlyFeatured ? { isFeatured: true } : {}),
+        showInLandingGallery: true,
       },
       orderBy: [
         { sortOrder: 'asc' },
@@ -32,6 +30,7 @@ export async function GET(request: Request) {
         sortOrder: true,
         isFeatured: true,
         isActive: true,
+        showInLandingGallery: true,
       },
     });
 

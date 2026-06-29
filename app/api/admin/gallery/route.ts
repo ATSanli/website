@@ -21,6 +21,19 @@ export async function GET(request: NextRequest) {
         orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
         take: Number.isFinite(limit) ? limit : 100,
         skip: Number.isFinite(offset) ? offset : 0,
+        select: {
+          id: true,
+          title: true,
+          category: true,
+          imageUrl: true,
+          cloudinaryPublicId: true,
+          sortOrder: true,
+          isFeatured: true,
+          isActive: true,
+          showInLandingGallery: true,
+          createdAt: true,
+          updatedAt: true,
+        },
       }),
       db.galleryItem.count(),
     ]);
@@ -80,6 +93,11 @@ export async function POST(request: NextRequest) {
           typeof body.isFeatured === 'boolean' ? body.isFeatured : false,
 
         isActive: typeof body.isActive === 'boolean' ? body.isActive : true,
+
+        showInLandingGallery:
+          typeof body.showInLandingGallery === 'boolean'
+            ? body.showInLandingGallery
+            : false,
       },
     });
 
@@ -113,6 +131,7 @@ export async function PATCH(request: NextRequest) {
       sortOrder?: number;
       isFeatured?: boolean;
       isActive?: boolean;
+      showInLandingGallery?: boolean;
     } = {};
 
     if (typeof body.title === 'string') {
@@ -150,6 +169,10 @@ export async function PATCH(request: NextRequest) {
 
     if (typeof body.isActive === 'boolean') {
       data.isActive = body.isActive;
+    }
+
+    if (typeof body.showInLandingGallery === 'boolean') {
+      data.showInLandingGallery = body.showInLandingGallery;
     }
 
     const updated = await db.galleryItem.update({

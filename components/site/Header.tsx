@@ -11,6 +11,7 @@ type CatalogCategory = {
   description: string | null;
   imageUrl: string | null;
   sortOrder: number | null;
+  targetPage?: string | null;
 };
 
 type PrimaryNavigationItem = {
@@ -19,17 +20,8 @@ type PrimaryNavigationItem = {
 };
 
 const getCategoryHref = (category: CatalogCategory) => {
-  const slug = category.slug?.toLowerCase() || '';
-  const name = category.name?.toLowerCase() || '';
-
-  const key = `${name} ${slug}`;
-
-  if (key.includes('blind')) return '/blinds';
-  if (key.includes('shade')) return '/shades';
-  if (key.includes('curtain')) return '/curtains';
-  if (key.includes('drapery')) return '/drapery';
-  if (key.includes('motorization') || key.includes('motorized')) {
-    return '/motorization';
+  if (category.targetPage && category.targetPage.trim()) {
+    return category.targetPage;
   }
 
   return `/products/${category.slug}`;
@@ -79,9 +71,9 @@ const defaultCategories: CatalogCategory[] = [
     sortOrder: 3,
   },
   {
-    id: 'drapery',
-    name: 'Drapery',
-    slug: 'drapery',
+    id: 'drapes',
+    name: 'Drapes',
+    slug: 'drapes',
     description: null,
     imageUrl: null,
     sortOrder: 4,

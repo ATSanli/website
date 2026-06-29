@@ -10,6 +10,7 @@ type GalleryItem = {
   sortOrder?: number | null;
   isActive?: boolean;
   isFeatured?: boolean;
+  showInLandingGallery?: boolean;
 };
 
 type SolutionItem = {
@@ -193,7 +194,7 @@ export default function LandingGallery() {
   }, [loading]);
 
   const getImage = (index: number) => {
-    return getGalleryImageUrl(items[index]) || '/images/hero-blinds-bg.png';
+    return items[index]?.imageUrl || '/images/hero-blinds-bg.png';
   };
 
   return (

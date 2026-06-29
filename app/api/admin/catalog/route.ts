@@ -78,8 +78,9 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    const itemType = body.itemType ?? body.type;
 
-    if (body.type === 'category') {
+    if (itemType === 'category') {
       if (!body.name || typeof body.name !== 'string') {
         return NextResponse.json(
           { error: 'Category name is required.' },
@@ -108,13 +109,17 @@ export async function POST(request: NextRequest) {
             ? Number(body.sortOrder)
             : 0,
           isActive: typeof body.isActive === 'boolean' ? body.isActive : true,
+          targetPage:
+            typeof body.targetPage === 'string' && body.targetPage.trim()
+              ? body.targetPage.trim()
+              : null,
         },
       });
 
       return NextResponse.json({ category }, { status: 201 });
     }
 
-    if (body.type === 'product') {
+    if (itemType === 'product') {
       if (!body.name || typeof body.name !== 'string') {
         return NextResponse.json(
           { error: 'Product name is required.' },
@@ -170,6 +175,7 @@ export async function POST(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   try {
     const body = await request.json();
+    const itemType = body.itemType ?? body.type;
 
     if (!body.id || typeof body.id !== 'string') {
       return NextResponse.json(
@@ -178,7 +184,7 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    if (body.type === 'category') {
+    if (itemType === 'category') {
       const data: {
         name?: string;
         description?: string | null;
@@ -186,6 +192,7 @@ export async function PATCH(request: NextRequest) {
         cloudinaryPublicId?: string | null;
         sortOrder?: number;
         isActive?: boolean;
+        targetPage?: string | null;
       } = {};
 
       if (typeof body.name === 'string') {
@@ -223,6 +230,12 @@ export async function PATCH(request: NextRequest) {
       if (typeof body.isActive === 'boolean') {
         data.isActive = body.isActive;
       }
+      if ('targetPage' in body) {
+        data.targetPage =
+          typeof body.targetPage === 'string' && body.targetPage.trim()
+            ? body.targetPage.trim()
+            : null;
+      }
 
       const category = await db.productCategory.update({
         where: { id: body.id },
@@ -232,7 +245,7 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ category });
     }
 
-    if (body.type === 'product') {
+    if (itemType === 'product') {
       const data: {
         name?: string;
         description?: string | null;
@@ -241,6 +254,7 @@ export async function PATCH(request: NextRequest) {
         cloudinaryPublicId?: string | null;
         sortOrder?: number;
         isActive?: boolean;
+
       } = {};
 
       if (typeof body.name === 'string') {

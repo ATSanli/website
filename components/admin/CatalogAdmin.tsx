@@ -6,7 +6,7 @@ import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 
-type Category = {
+type ProductCategory = {
   id: string;
   name: string;
   slug: string;
@@ -18,6 +18,7 @@ type Category = {
   _count?: {
     products: number;
   };
+  targetPage?: string | null;
 };
 
 type Product = {
@@ -55,15 +56,21 @@ function getCategoryHref(category: { slug: string; name: string }) {
 }
 
 export default function CatalogAdmin() {
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<ProductCategory[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
 
-  const [categoryForm, setCategoryForm] = useState({
+  const emptyCategoryForm = {
     name: '',
     description: '',
+    imageUrl: '',
+    cloudinaryPublicId: '',
     sortOrder: 0,
     isActive: true,
-    ...emptyImage,
+    targetPage: '',
+  };
+
+  const [categoryForm, setCategoryForm] = useState({
+    ...emptyCategoryForm,
   });
 
   const [productForm, setProductForm] = useState({
@@ -83,11 +90,85 @@ export default function CatalogAdmin() {
 
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
 
   const activeCategories = useMemo(
     () => categories.filter((category) => category.isActive),
     [categories]
   );
+
+  const resetCategoryForm = () => {
+    setCategoryForm({ ...emptyCategoryForm });
+    setEditingCategoryId(null);
+  };
+
+  const handleEditCategory = (category: ProductCategory) => {
+    setEditingCategoryId(category.id);
+
+    setCategoryForm({
+      name: category.name || '',
+      description: category.description || '',
+      imageUrl: category.imageUrl || '',
+      cloudinaryPublicId: category.cloudinaryPublicId || '',
+      sortOrder: category.sortOrder || 0,
+      isActive: category.isActive,
+      targetPage: category.targetPage || '',
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleSubmitCategory = async () => {
+    if (!categoryForm.name.trim()) {
+      setError('Category name is required.');
+      return;
+    }
+
+    const isEditing = Boolean(editingCategoryId);
+
+    setSaving(true);
+    setError(null);
+
+    try {
+      const payload = {
+        itemType: 'category',
+        ...(editingCategoryId ? { id: editingCategoryId } : {}),
+        name: categoryForm.name,
+        description: categoryForm.description,
+        imageUrl: categoryForm.imageUrl,
+        cloudinaryPublicId: categoryForm.cloudinaryPublicId,
+        sortOrder: Number(categoryForm.sortOrder) || 0,
+        isActive: categoryForm.isActive,
+        targetPage: categoryForm.targetPage || '',
+      };
+
+      const res = await fetch('/api/admin/catalog', {
+        method: isEditing ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(
+          data?.error ||
+            `Failed to ${isEditing ? 'update' : 'create'} category.`
+        );
+      }
+
+      resetCategoryForm();
+      await fetchCatalog();
+      showSuccess(isEditing ? 'Category updated.' : 'Category created.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Save failed.');
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const fetchCatalog = async () => {
     setLoading(true);
@@ -175,48 +256,6 @@ export default function CatalogAdmin() {
       target === 'category'
         ? setUploadingCategory(false)
         : setUploadingProduct(false);
-    }
-  };
-
-  const createCategory = async () => {
-    if (!categoryForm.name.trim()) {
-      setError('Category name is required.');
-      return;
-    }
-
-    setSaving(true);
-    setError(null);
-
-    try {
-      const res = await fetch('/api/admin/catalog', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'category',
-          ...categoryForm,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data?.error || 'Failed to create category.');
-      }
-
-      setCategoryForm({
-        name: '',
-        description: '',
-        sortOrder: 0,
-        isActive: true,
-        ...emptyImage,
-      });
-
-      await fetchCatalog();
-      showSuccess('Category created.');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Create failed.');
-    } finally {
-      setSaving(false);
     }
   };
 
@@ -340,12 +379,14 @@ export default function CatalogAdmin() {
         </div>
       )}
 
+
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card elevated>
           <div className="space-y-5 p-6">
             <div>
               <h2 className="text-xl font-bold text-[#082A55]">
-                Add Category
+                {editingCategoryId ? 'Edit Category' : 'Create Category'}
               </h2>
               <p className="text-sm text-[#64748B]">
                 Example: Blinds, Shades, Curtains, Drapery, Motorization.
@@ -357,6 +398,34 @@ export default function CatalogAdmin() {
               uploading={uploadingCategory}
               onUpload={(file) => uploadImage(file, 'category')}
             />
+
+            <div>
+              <label className="mb-2 block text-sm font-bold text-[#082A55]">
+                Target Page
+              </label>
+
+              <select
+                value={categoryForm.targetPage || ''}
+                onChange={(event) =>
+                  setCategoryForm((prev) => ({
+                    ...prev,
+                    targetPage: event.target.value,
+                  }))
+                }
+                className="h-11 w-full rounded-lg border border-[#E6E1D8] bg-white px-3 text-sm text-[#0F172A] outline-none transition focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10"
+              >
+                <option value="">Dynamic Product Category Page</option>
+                <option value="/blinds">Blinds Page</option>
+                <option value="/shades">Shades Page</option>
+                <option value="/curtains">Curtains Page</option>
+                <option value="/drapery">Drapery Page</option>
+                <option value="/motorization">Motorization Page</option>
+              </select>
+
+              <p className="mt-1 text-xs text-[#64748B]">
+                Header menu uses this page. Admin View Page opens the category detail page.
+              </p>
+            </div>
 
             <Input
               value={categoryForm.name}
@@ -405,11 +474,21 @@ export default function CatalogAdmin() {
             </label>
 
             <Button
-              onClick={createCategory}
+              onClick={handleSubmitCategory}
               disabled={saving || uploadingCategory}
             >
-              Add Category
+              {editingCategoryId ? 'Update Category' : 'Create Category'}
             </Button>
+
+            {editingCategoryId && (
+              <Button
+                onClick={resetCategoryForm}
+                disabled={saving || uploadingCategory}
+                variant="secondary"
+              >
+                Cancel Edit
+              </Button>
+            )}
           </div>
         </Card>
 
@@ -511,10 +590,11 @@ export default function CatalogAdmin() {
           items={categories.map((category) => ({
             id: category.id,
             title: category.name,
+            href: `/products/${category.slug}`,
             subtitle: `${category._count?.products || 0} products`,
             imageUrl: category.imageUrl,
             isActive: category.isActive,
-            href: getCategoryHref(category),
+            onEdit: () => handleEditCategory(category),
             onToggle: () =>
               toggleActive('category', category.id, !category.isActive),
             onDelete: () => deleteItem('category', category.id),
@@ -600,6 +680,7 @@ function ListPanel({
     imageUrl?: string | null;
     isActive: boolean;
     href?: string;
+    onEdit?: () => void;
     onToggle: () => void;
     onDelete: () => void;
   }[];
@@ -672,6 +753,16 @@ function ListPanel({
                       >
                         View Page
                       </Link>
+                    )}
+
+                    {item.onEdit && (
+                      <button
+                        type="button"
+                        onClick={item.onEdit}
+                        className="rounded-full border border-[#082A55]/20 bg-[#EEF4FB] px-3 py-2 text-xs font-bold text-[#082A55] transition hover:bg-[#082A55] hover:text-white"
+                      >
+                        Edit
+                      </button>
                     )}
 
                     <button

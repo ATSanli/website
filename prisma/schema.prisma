@@ -109,6 +109,7 @@ model GalleryItem {
   sortOrder          Int      @default(0)
   isFeatured         Boolean  @default(false)
   isActive           Boolean  @default(true)
+  showInLandingGallery Boolean @default(false)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 }
@@ -122,6 +123,10 @@ model ProductCategory {
   cloudinaryPublicId String?
   sortOrder          Int       @default(0)
   isActive           Boolean   @default(true)
+
+  // Static page redirect for menu/category routing
+  // Example: /blinds, /shades, /curtains, /drapery, /motorization
+  targetPage         String?
 
   products           Product[]
 
@@ -145,3 +150,4 @@ model Product {
   createdAt          DateTime         @default(now())
   updatedAt          DateTime         @updatedAt
 }
+

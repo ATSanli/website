@@ -14,6 +14,7 @@ type GalleryItem = {
   sortOrder: number;
   isFeatured: boolean;
   isActive: boolean;
+  showInLandingGallery: boolean;
 };
 
 type FormState = {
@@ -24,6 +25,7 @@ type FormState = {
   sortOrder: number;
   isFeatured: boolean;
   isActive: boolean;
+  showInLandingGallery: boolean;
 };
 
 const emptyForm: FormState = {
@@ -34,6 +36,7 @@ const emptyForm: FormState = {
   sortOrder: 0,
   isFeatured: true,
   isActive: true,
+  showInLandingGallery: false,
 };
 
 const categories = [
@@ -193,6 +196,7 @@ export default function GalleryAdmin() {
           sortOrder: Number(form.sortOrder) || 0,
           isFeatured: form.isFeatured,
           isActive: form.isActive,
+          showInLandingGallery: form.showInLandingGallery,
         }),
       });
 
@@ -222,6 +226,7 @@ export default function GalleryAdmin() {
       sortOrder: item.sortOrder || 0,
       isFeatured: item.isFeatured,
       isActive: item.isActive,
+      showInLandingGallery: item.showInLandingGallery || false,
     });
     setError(null);
   };
@@ -255,6 +260,7 @@ export default function GalleryAdmin() {
           sortOrder: Number(editForm.sortOrder) || 0,
           isFeatured: editForm.isFeatured,
           isActive: editForm.isActive,
+          showInLandingGallery: editForm.showInLandingGallery,
         }),
       });
 
@@ -456,7 +462,7 @@ export default function GalleryAdmin() {
                   }
                   className="h-4 w-4 accent-[#082A55]"
                 />
-                Kayan Menülere Ekle
+                Featured
               </label>
 
               <label className="flex items-center gap-3 rounded-xl border border-[#E6E1D8] bg-[#F7F2EA] px-4 py-3 text-sm font-semibold text-[#082A55]">
@@ -471,6 +477,26 @@ export default function GalleryAdmin() {
                 Active
               </label>
             </div>
+
+            <label className="flex items-center gap-3 rounded-xl border border-[#E6E1D8] bg-white px-4 py-3 text-sm font-bold text-[#082A55]">
+              <input
+                type="checkbox"
+                checked={form.showInLandingGallery}
+                onChange={(event) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    showInLandingGallery: event.target.checked,
+                  }))
+                }
+                className="h-4 w-4 rounded border-[#C99A3E] text-[#C99A3E]"
+              />
+              <div>
+                <div>Show in Landing Gallery</div>
+                <div className="mt-1 text-xs font-medium text-[#64748B]">
+                  Only checked images will appear in the homepage sliding Landing Gallery.
+                </div>
+              </div>
+            </label>
           </div>
 
           <div className="flex justify-end">
@@ -534,6 +560,16 @@ export default function GalleryAdmin() {
                       </div>
 
                       <div className="absolute right-3 top-3 flex gap-2">
+                        {item.showInLandingGallery ? (
+                          <span className="rounded-full bg-[#082A55] px-3 py-1 text-xs font-bold text-white shadow-sm">
+                            Landing Gallery
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#64748B] shadow-sm">
+                            Gallery Only
+                          </span>
+                        )}
+
                         {item.isFeatured && (
                           <span className="rounded-full bg-[#C99A3E] px-3 py-1 text-xs font-bold text-white shadow-sm">
                             Featured
@@ -630,6 +666,26 @@ export default function GalleryAdmin() {
                               Active
                             </label>
                           </div>
+
+                          <label className="flex items-center gap-3 rounded-xl border border-[#E6E1D8] bg-white px-4 py-3 text-sm font-bold text-[#082A55]">
+                            <input
+                              type="checkbox"
+                              checked={editForm.showInLandingGallery}
+                              onChange={(event) =>
+                                setEditForm((prev) => ({
+                                  ...prev,
+                                  showInLandingGallery: event.target.checked,
+                                }))
+                              }
+                              className="h-4 w-4 rounded border-[#C99A3E] text-[#C99A3E]"
+                            />
+                            <div>
+                              <div>Show in Landing Gallery</div>
+                              <div className="mt-1 text-xs font-medium text-[#64748B]">
+                                Only checked images will appear in the homepage sliding Landing Gallery.
+                              </div>
+                            </div>
+                          </label>
 
                           <div className="grid grid-cols-2 gap-3">
                             <Button
