@@ -90,9 +90,10 @@ const defaultCategories: CatalogCategory[] = [
 
 const primaryNavigation: PrimaryNavigationItem[] = [
   { label: 'Inspiration', href: '/inspiration' },
-  { label: 'Our Projects', href: '/gallery' },
+  { label: 'Our Projects', href: '/our-projects' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'About Us', href: '/aboutus' },
+  { label: 'Gallery', href: '/gallery' },
 ];
 
 export default function Header() {
@@ -297,7 +298,7 @@ export default function Header() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="rounded-full px-4 py-2 text-sm font-extrabold text-[#334155] transition duration-300 hover:bg-[#F7F2EA] hover:text-[#082A55]"
+                className="rounded-full px-2 py-2 text-sm font-extrabold text-[#334155] transition duration-300 hover:bg-[#F7F2EA] hover:text-[#082A55]"
                 onClick={() => {
                   setIsProductsOpen(false);
                   setIsMenuOpen(false);

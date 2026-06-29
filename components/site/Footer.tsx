@@ -26,7 +26,7 @@ const services = [
 const company = [
   { label: 'Home', href: '/' },
   { label: 'Inspiration', href: '/inspiration' },
-  { label: 'Our Projects', href: '/gallery' },
+  { label: 'Our Projects', href: '/our-projects' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'About Us', href: '/aboutus' },
   { label: 'FAQ', href: '/faq' },
