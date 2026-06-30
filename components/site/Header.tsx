@@ -89,11 +89,11 @@ const defaultCategories: CatalogCategory[] = [
 ];
 
 const primaryNavigation: PrimaryNavigationItem[] = [
-  { label: 'Inspiration', href: '/inspiration' },
+  { label: 'Inspiration', href: '/gallery' },
   { label: 'Our Projects', href: '/our-projects' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'About Us', href: '/aboutus' },
-  { label: 'Gallery', href: '/gallery' },
+
 ];
 
 export default function Header() {

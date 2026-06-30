@@ -223,7 +223,7 @@ export default function AdminDashboard() {
                   <AdminShortcut
                     href="/admin/gallery"
                     icon="🖼️"
-                    title="Project Gallery"
+                    title="Inspiration Gallery"
                     description="Upload and manage homepage project gallery images."
                     badge="Gallery"
                   />
