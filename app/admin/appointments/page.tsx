@@ -142,12 +142,7 @@ export default function AppointmentsList() {
                 Dashboard
               </Link>
 
-              <Link
-                href="/admin/curtain-showcase"
-                className="rounded-full border border-[#E6E1D8] bg-[#F7F2EA] px-5 py-3 text-center text-sm font-bold text-[#082A55] transition hover:border-[#C99A3E]/60 hover:bg-white"
-              >
-                Curtain Showcase
-              </Link>
+
 
               <Link
                 href="/"

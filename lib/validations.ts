@@ -4,11 +4,11 @@ import { z } from 'zod';
 export const appointmentFormSchema = z.object({
   firstName: z
     .string()
-    .min(2, 'First name must be at least 2 characters')
+    .min(1, 'Name is required')
     .max(50, 'First name must be less than 50 characters'),
   lastName: z
     .string()
-    .min(2, 'Last name must be at least 2 characters')
+    .min(1, 'Last name must be at least 1 character')
     .max(50, 'Last name must be less than 50 characters'),
   phone: z
     .string()
