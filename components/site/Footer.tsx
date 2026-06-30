@@ -25,13 +25,12 @@ const services = [
 
 const company = [
   { label: 'Home', href: '/' },
-  { label: 'Inspiration', href: '/inspiration' },
+  { label: 'Inspiration', href: '/gallery' },
   { label: 'Our Projects', href: '/our-projects' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'About Us', href: '/aboutus' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
-  { label: 'Service Areas', href: '/ServiceAreas' },
   { label: 'Blog', href: '/blog' },
 ];
 
@@ -82,7 +81,7 @@ export default function Footer() {
             <div className="leading-none">
               <img
                 src="/images/eblindstore-logo.png"
-                alt="EBlind Store Chicago"
+                alt="EBlindStore Chicago"
                 className="h-11 w-auto object-contain sm:h-16"
               />
             </div>
@@ -90,8 +89,7 @@ export default function Footer() {
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
               Premium window treatments with personalized service, custom
-              measurements, and professional installation in Chicago and nearby
-              suburbs.
+              measurements, and professional installation.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -302,7 +300,7 @@ export default function Footer() {
 
         {/* Center: Copyright */}
         <p className="w-full text-center sm:w-auto">
-          © {currentYear} {siteConfig.businessName || 'EBlind Store Chicago'}.
+          © {currentYear} {siteConfig.businessName || 'EBlindStore Chicago'}.
           All rights reserved.
         </p>
 

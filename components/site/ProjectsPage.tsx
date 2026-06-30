@@ -45,7 +45,7 @@ export default function ProjectsPage({ projects }: { projects: ProjectCard[] }) 
 
               <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
                 Real homes, restaurants, offices, and spaces transformed with
-                custom window treatments in the Chicago area.
+                custom window treatments.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">

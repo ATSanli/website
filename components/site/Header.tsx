@@ -203,7 +203,7 @@ export default function Header() {
             <div className="leading-none">
               <img
                 src="/images/eblindstore-logo.png"
-                alt="EBlind Store Chicago"
+                alt="EBlindStore Chicago"
                 className="h-11 w-auto object-contain sm:h-15"
               />
             </div>

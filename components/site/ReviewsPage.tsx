@@ -290,11 +290,11 @@ export default function ReviewsPage() {
             </p>
 
             <h1 className="font-serif text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-white sm:text-5xl lg:text-7xl">
-              Trusted by Homeowners Across Chicago.
+              Trusted by Homeowners.
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
-              Real feedback from customers who chose EBlind Store for custom
+              Real feedback from customers who chose EBlindStore for custom
               blinds, shades, curtains, drapery, and motorized window treatments.
             </p>
 

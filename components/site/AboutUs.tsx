@@ -46,7 +46,7 @@ export default function AboutUs() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
             <div>
               <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.28em] text-[#C99A3E]">
-                About EBlind Store Chicago
+                About EBlindStore Chicago
               </p>
 
               <h1 className="max-w-3xl font-serif text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-white sm:text-5xl lg:text-7xl">
@@ -82,7 +82,7 @@ export default function AboutUs() {
               <div className="overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.28)]">
                 <img
                   src="/images/why-choose-us.jpg"
-                  alt="EBlind Store custom window treatments"
+                  alt="EBlindStore custom window treatments"
                   className="h-[360px] w-full object-cover sm:h-[460px] lg:h-[520px]"
                 />
               </div>
@@ -107,7 +107,7 @@ export default function AboutUs() {
 
             <div className="space-y-5 text-base leading-8 text-[#64748B]">
               <p>
-                At EBlind Store Chicago, we believe window treatments should do
+                At EBlindStore Chicago, we believe window treatments should do
                 more than cover a window. They should improve the way your home
                 feels, functions, and looks every day.
               </p>

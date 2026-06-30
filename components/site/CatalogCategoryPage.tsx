@@ -221,7 +221,7 @@ export default async function CatalogCategoryPage({
                   <div className="flex h-[22rem] items-center justify-center px-8 text-center md:h-[26rem]">
                     <div>
                       <p className="text-sm font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-                        EBlind Store
+                        EBlindStore
                       </p>
                       <p className="mt-4 text-3xl font-bold leading-tight text-white">
                         {categoryTitle}

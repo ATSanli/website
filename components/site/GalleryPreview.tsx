@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import CurtainShowcase from '@/components/site/CurtainShowcase';
 import { getFeaturedGallery } from '@/data/gallery';
 
 type GalleryItem = {
@@ -80,7 +79,7 @@ export default function GalleryPreview() {
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#64748B]">
               Explore recent custom blinds, shades, curtains, and drapery
-              projects installed for homeowners across Chicago and nearby areas.
+              projects installed for homeowners.
             </p>
           </div>
 

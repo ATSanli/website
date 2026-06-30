@@ -38,7 +38,7 @@ export default function WhyChooseUs() {
           {/* Content */}
           <div>
             <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-              Why Choose EBlind Store
+              Why Choose EBlindStore
             </p>
 
             <h2 className="max-w-xl font-serif text-3xl font-bold leading-tight tracking-[-0.02em] text-[#082A55] sm:text-4xl lg:text-5xl">
