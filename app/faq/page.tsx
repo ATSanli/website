@@ -8,7 +8,7 @@ const faqs = [
   {
     question: 'Do you offer free consultations?',
     answer:
-      'Yes. EBlind Store offers free consultation requests for custom blinds, shades, curtains, drapery, and motorized window treatments in ILLINOIS / WISCONSIN / INDIANA.',
+      'Yes. EBlindstore offers free consultation requests for custom blinds, shades, curtains, drapery, and motorized window treatments in ILLINOIS / WISCONSIN / INDIANA.',
   },
   {
     question: 'Which areas do you serve?',
@@ -51,7 +51,7 @@ const faqs = [
       'Timing depends on the product type, customization level, and installation schedule. After your consultation, our team can provide a clearer timeline.',
   },
   {
-    question: 'How can I contact EBlind Store?',
+    question: 'How can I contact EBlindstore?',
     answer:
       `You can call us at ${siteConfig.phone} or submit a free quote request through the website.`,
   },

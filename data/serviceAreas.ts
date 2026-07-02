@@ -10,7 +10,7 @@ export interface ServiceArea {
 
 export const serviceAreas: ServiceArea[] = [
   // Chicago neighborhoods
-  { name: 'Chicago', type: 'area' },
+  { name: 'ILLINOIS / WISCONSIN / INDIANA', type: 'area' },
   { name: 'Lincoln Park', type: 'neighborhood', zone: 'North' },
   { name: 'Lakeview', type: 'neighborhood', zone: 'North' },
   { name: 'West Loop', type: 'neighborhood', zone: 'Central' },

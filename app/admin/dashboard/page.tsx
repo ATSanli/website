@@ -98,7 +98,7 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-1 gap-6 p-6 md:p-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div>
               <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.24em] text-[#C99A3E]">
-                EBlind Store Admin
+                EBlindstore Admin
               </p>
 
               <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#082A55] md:text-4xl">
@@ -218,12 +218,10 @@ export default function AdminDashboard() {
                     primary
                   />
 
-
-
                   <AdminShortcut
                     href="/admin/gallery"
                     icon="🖼️"
-                    title="Inspiration Gallery"
+                    title="Landing & Inspiration Gallery"
                     description="Upload and manage homepage project gallery images."
                     badge="Gallery"
                   />

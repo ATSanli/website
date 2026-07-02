@@ -29,7 +29,7 @@ export const siteConfig = {
   ],
 
   // Service Area
-  serviceArea: 'Chicago and surrounding suburbs',
+  serviceArea: 'ILLINOIS / WISCONSIN / INDIANA',
   serviceAreas: [
     'Chicago',
     'Lincoln Park',
