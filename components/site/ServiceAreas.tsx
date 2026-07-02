@@ -46,7 +46,7 @@ export default function ServiceAreas() {
           </p>
 
           <h2 className="font-serif text-4xl font-bold leading-tight tracking-[-0.03em] text-[#082A55] sm:text-5xl">
-            Proudly Serving Chicago
+            Proudly Serving ILLINOIS / WISCONSIN / INDIANA
             <br className="hidden sm:block" /> & Nearby Areas
           </h2>
 

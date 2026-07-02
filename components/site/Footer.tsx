@@ -7,20 +7,18 @@ import { FcGoogle } from 'react-icons/fc';
 
 const googleReviewsUrl = 'https://share.google/MW7IOZzkAYFRDyzJ8';
 const instagramUrl =
-  'https://www.instagram.com/eblindstorecom?igsh=NGE5b3gzbjdheWFq';
+  'https://www.instagram.com/EBlindstorecom?igsh=NGE5b3gzbjdheWFq';
 
 const businessPhone = '+13129989594';
 const businessWhatsappUrl = 'https://wa.me/13129989594';
 const setraWhatsappUrl = 'https://wa.me/905069843195';
-const FacebookUrl = 'https://www.facebook.com/eblindstorecom';
+const FacebookUrl = 'https://www.facebook.com/EBlindstorecom';
 
 const services = [
   { label: 'Blinds', href: '/blinds' },
   { label: 'Shades', href: '/shades' },
-  { label: 'Curtains', href: '/curtains' },
   { label: 'Drapery', href: '/drapery' },
-  { label: 'Motorization', href: '/motorization' },
-  { label: 'Installation', href: '/contact' },
+  { label: 'Design And Installation', href: '/contact' },
 ];
 
 const company = [
@@ -28,7 +26,7 @@ const company = [
   { label: 'Inspiration', href: '/gallery' },
   { label: 'Our Projects', href: '/our-projects' },
   { label: 'Reviews', href: '/reviews' },
-  { label: 'About Us', href: '/aboutus' },
+  { label: 'Why Choose Us', href: '/aboutus' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
   { label: 'Blog', href: '/blog' },
@@ -80,8 +78,8 @@ export default function Footer() {
           <div>
             <div className="leading-none">
               <img
-                src="/images/eblindstore-logo.png"
-                alt="EBlindStore Chicago"
+                src="/images/EBlindstore-logo.png"
+                alt="EBlindstore Chicago"
                 className="h-11 w-auto object-contain sm:h-16"
               />
             </div>
@@ -300,7 +298,7 @@ export default function Footer() {
 
         {/* Center: Copyright */}
         <p className="w-full text-center sm:w-auto">
-          © {currentYear} {siteConfig.businessName || 'EBlindStore Chicago'}.
+          © {currentYear} {siteConfig.businessName || 'EBlindstore Chicago'}.
           All rights reserved.
         </p>
 

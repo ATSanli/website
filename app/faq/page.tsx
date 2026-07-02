@@ -8,12 +8,12 @@ const faqs = [
   {
     question: 'Do you offer free consultations?',
     answer:
-      'Yes. EBlind Store offers free consultation requests for custom blinds, shades, curtains, drapery, and motorized window treatments in Chicago and nearby areas.',
+      'Yes. EBlind Store offers free consultation requests for custom blinds, shades, curtains, drapery, and motorized window treatments in ILLINOIS / WISCONSIN / INDIANA.',
   },
   {
     question: 'Which areas do you serve?',
     answer:
-      'We serve Chicago and surrounding suburbs including Franklin Park, Lincoln Park, Lakeview, West Loop, River North, Oak Brook, Naperville, Evanston, Schaumburg and nearby locations.',
+      'We serve ILLINOIS / WISCONSIN / INDIANA and surrounding suburbs including Franklin Park, Lincoln Park, Lakeview, West Loop, River North, Oak Brook, Naperville, Evanston, Schaumburg and nearby locations.',
   },
   {
     question: 'What products do you offer?',
@@ -121,7 +121,7 @@ export default function FAQPage() {
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base">
                 Everything you need to know before booking a free consultation
-                with EBlind Store Chicago.
+                with EBlindstore.
               </p>
             </div>
 

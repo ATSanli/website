@@ -92,8 +92,7 @@ const primaryNavigation: PrimaryNavigationItem[] = [
   { label: 'Inspiration', href: '/gallery' },
   { label: 'Our Projects', href: '/our-projects' },
   { label: 'Reviews', href: '/reviews' },
-  { label: 'About Us', href: '/aboutus' },
-
+  { label: 'Why Choose Us', href: '/aboutus' },
 ];
 
 export default function Header() {

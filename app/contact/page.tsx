@@ -22,7 +22,7 @@ const contactItems = [
   },
   {
     label: 'Service Area',
-    title: 'Chicago & Nearby Areas',
+    title: 'ILLINOIS / WISCONSIN / INDIANA',
     description: 'Custom blinds, shades, curtains and drapery services.',
     href: '/#service-areas',
     icon: '📍',
@@ -49,7 +49,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.25em] text-[#C99A3E]">
-                Contact EBlind Store
+                Contact EBlindstore
               </p>
 
               <h1 className="font-serif text-5xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl text-[#FFFFFF]">
@@ -59,8 +59,8 @@ export default function ContactPage() {
 
               <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
                 Contact us for custom blinds, shades, curtains, drapery and
-                motorized window treatment solutions in Chicago and nearby
-                areas.
+                motorized window treatment solutions.
+                
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -183,7 +183,7 @@ export default function ContactPage() {
               <div className="mt-7 space-y-4">
                 <InfoRow label="Phone" value={siteConfig.phone} />
                 <InfoRow label="Services" value="Blinds, Shades, Curtains, Drapery, Motorization" />
-                <InfoRow label="Area" value="Chicago and nearby service areas" />
+                <InfoRow label="Area" value="ILLINOIS / WISCONSIN / INDIANA" />
                 <InfoRow label="Consultation" value="Free quote request and appointment scheduling" />
               </div>
 
@@ -243,7 +243,7 @@ export default function ContactPage() {
 
               <div className="flex flex-col gap-3">
                 <Link
-                  href="/gallery"
+                  href="/our-projects"
                   className="rounded-full bg-[#082A55] px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_16px_35px_rgba(8,42,85,0.25)] transition hover:bg-[#041B38]"
                 >
                   View Gallery

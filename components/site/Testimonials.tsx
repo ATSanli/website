@@ -27,7 +27,7 @@ export default function Testimonials() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#64748B]">
-            See why homeowners across Chicago choose EBlindStore for custom
+            See why homeowners across Chicago choose EBlindstore for custom
             blinds, shades, curtains, drapery, and professional installation.
           </p>
         </div>

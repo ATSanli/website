@@ -24,16 +24,9 @@ const reviews: ReviewItem[] = [
     name: 'Ahmet Tunahan SANLI',
     source: 'Google',
     rating: '5/5',
-    text: 'Excellent Person, Reliably, Good character. Best Effort, Perfect job!!',
+    text: 'Mesut has a perfect character. Best effort and perfect job!! Every thing went ferfectly. I highly recommend him for your window treatment needs.',
   },
-  {
-    name: 'Roberto Carlos Lopez',
-    source: 'Google',
-    rating: '5/5',
-    date: '2 weeks ago',
-    badge: 'New',
-    text: 'Mesut is an excellent person. Initially, I was hesitant because his prices were significantly lower than those of other vendors. However, I can assure you that the service and quality were excellent.',
-  },
+
   {
     name: 'Adkham Abdurakhmanov',
     source: 'Google',
@@ -55,6 +48,14 @@ const reviews: ReviewItem[] = [
     date: 'a month ago',
     text: 'Great job',
   },
+    {
+    name: 'Roberto Carlos Lopez',
+    source: 'Google',
+    rating: '5/5',
+    date: '2 weeks ago',
+    badge: 'New',
+    text: 'Mesut is an excellent person with Mesut. Initially, I was hesitant because his prices were significantly lower than those of other vendors. However, I can assure you that the service and quality were excellent.',
+  },
 
   // Thumbtack Reviews
   {
@@ -62,7 +63,7 @@ const reviews: ReviewItem[] = [
     source: 'Thumbtack',
     rating: '5/5',
     date: 'May 28, 2026',
-    text: 'I had an excellent experience from start to finish. My condo has a very unique layout with three different-sized windows in the living room, plus custom curtain needs for my master bedroom and my child’s bedroom. Every room required different measurements, styles, and colors, and the team handled it all flawlessly. They came out to take measurements the same day I called, were professional, punctual, and highly communicative throughout the entire process. The quality of the curtains is outstanding, and the final result completely transformed my home. Everything fits perfectly and gives each room a fresh, polished look. It’s rare to find a company that combines great craftsmanship with such exceptional customer service. I highly recommend them to anyone looking for custom window treatments. They truly exceeded my expectations.',
+    text: 'I had an excellent experience from start to finish with Mesut. My condo has a very unique layout with three different-sized windows in the living room, plus custom curtain needs for my master bedroom and my child’s bedroom. Every room required different measurements, styles, and colors, and the team handled it all flawlessly. They came out to take measurements the same day I called, were professional, punctual, and highly communicative throughout the entire process. The quality of the curtains is outstanding, and the final result completely transformed my home. Everything fits perfectly and gives each room a fresh, polished look. It’s rare to find a company that combines great craftsmanship with such exceptional customer service. I highly recommend them to anyone looking for custom window treatments. They truly exceeded my expectations.',
   },
   {
     name: 'Sylwia P.',
@@ -80,7 +81,7 @@ const reviews: ReviewItem[] = [
     source: 'Thumbtack',
     rating: '5/5',
     date: 'May 10, 2026',
-    text: 'Mesut at Eblindstore was excellent to work with. He provided blind installation services for a sun porch, office, living room and kitchen. His measurements and installation were flawless. I’m so happy with the blinds I chose as Mesut knew exactly what I was looking for. I highly recommend him and his company for windows treatment services!',
+    text: 'Mesut at EBlindstore was excellent to work with. He provided blind installation services for a sun porch, office, living room and kitchen. His measurements and installation were flawless. I’m so happy with the blinds I chose as Mesut knew exactly what I was looking for. I highly recommend him and his company for windows treatment services!',
     reply: {
       date: 'May 10, 2026',
       text: 'Thank you so much for your kind words! It was a pleasure working with you, and I’m really glad you’re happy with the results. Enjoy your new blinds!',
@@ -113,7 +114,7 @@ const reviews: ReviewItem[] = [
     source: 'Thumbtack',
     rating: '5/5',
     date: 'Apr 20, 2025',
-    text: 'Very pleased with our shades and drapes from Eblindstore. Mesut was very responsive from the initial contact for consultation. Very patient, thorough and answered all questions and assisted with directing us to the best look based on what I shared I was looking for. Even came out a second time to show us more samples to assist with our decision. Would highly recommend working with him. We appreciated that he was honest and truly guided us based on our needs and wishes and wasn’t trying to upsell and add in any unnecessary extras. Appreciated his service and would use him again.',
+    text: 'Very pleased with our shades and drapes from EBlindstore. Mesut was very responsive from the initial contact for consultation. Very patient, thorough and answered all questions and assisted with directing us to the best look based on what I shared I was looking for. Even came out a second time to show us more samples to assist with our decision. Would highly recommend working with him. We appreciated that he was honest and truly guided us based on our needs and wishes and wasn’t trying to upsell and add in any unnecessary extras. Appreciated his service and would use him again.',
     reply: {
       date: 'Apr 26, 2025',
       text: 'Thank you so much for your kind words! It was a pleasure helping you create the perfect look. I’m always here if you need anything in the future!',
@@ -294,7 +295,7 @@ export default function ReviewsPage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
-              Real feedback from customers who chose EBlindStore for custom
+              Real feedback from customers who chose EBlindstore for custom
               blinds, shades, curtains, drapery, and motorized window treatments.
             </p>
 

@@ -304,7 +304,7 @@ export default function BlogPage() {
 
                 <div className="absolute bottom-6 left-6 right-6">
                   <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-                    EBlindStore Guide
+                    EBlindstore Guide
                   </p>
 
                   <h2 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
@@ -440,9 +440,9 @@ export default function BlogPage() {
                   {[
                     { label: 'Blinds', href: '/blinds' },
                     { label: 'Shades', href: '/shades' },
-                    { label: 'Curtains', href: '/curtains' },
+
                     { label: 'Drapery', href: '/drapery' },
-                    { label: 'Motorization', href: '/motorization' },
+
                   ].map((item) => (
                     <Link
                       key={item.label}

@@ -135,8 +135,9 @@ export default function Hero() {
 
             <div className="overflow-hidden rounded-[1.65rem] border border-[#082A55]/20 bg-white shadow-[0_35px_90px_rgba(4,27,56,0.22)]">
               <div className="bg-gradient-to-br from-[#082A55] via-[#062347] to-[#041B38] px-6 py-6 text-center text-white sm:px-8">
+
                 <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[#C99A3E]">
-                  Free In-Home Consultation
+                  1000+ Happy Homeowners
                 </p>
 
                 <h2 className="font-serif text-2xl font-bold leading-none tracking-[-0.02em] text-white/80 sm:text-3xl">
@@ -144,12 +145,15 @@ export default function Hero() {
                   <br />
                   Treatment Quote
                 </h2>
-
                 <div className="mx-auto mt-4 h-px w-16 bg-white" />
 
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[#C99A3E]">
+                  Free In-Home Consultation
+                  </p>
                 <p className="mt-3 text-sm text-white/80">
                   No obligation. 100% Free.
                 </p>
+
               </div>
 
               <div className="bg-white p-3.5 sm:p-4">
