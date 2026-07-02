@@ -107,7 +107,7 @@ export default function AboutUs() {
 
             <div className="space-y-5 text-base leading-8 text-[#64748B]">
               <p>
-                At EBlindstore ILLINOIS / WISCONSIN / INDIANAago, we believe window treatments should do
+                At EBlindstore ILLINOIS / WISCONSIN / INDIANA, we believe window treatments should do
                 more than cover a window. They should improve the way your home
                 feels, functions, and looks every day.
               </p>
