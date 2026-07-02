@@ -6,6 +6,7 @@ export interface Testimonial {
   id: number;
   name: string;
   rating: number;
+  location?: string;
   text: string;
   product?: string;
 }
