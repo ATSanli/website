@@ -4,15 +4,16 @@ import Image from 'next/image';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Gallery | EBlind Store Chicago',
+  title: 'Gallery | EBlindstore ',
   description:
-    'Browse custom blinds, shades, curtains, drapery, and motorized window treatment inspiration from EBlind Store Chicago.',
+    'Browse custom blinds, shades, curtains, drapery, and motorized window treatment inspiration from EBlindstore.',
 };
 
 export default async function GalleryPage() {
   const items = await db.galleryItem.findMany({
     where: {
       isActive: true,
+      showInLandingGallery: false,
     },
     orderBy: [
       {

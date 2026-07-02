@@ -24,6 +24,8 @@ export default function Home() {
       {/* Landing Gallery */}
       <LandingGallery />
 
+      
+
       {/* Final CTA */}
       <FinalCTA />
     </>
