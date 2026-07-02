@@ -22,12 +22,12 @@ export default function Testimonials() {
           </p>
 
           <h2 className="font-serif text-4xl font-bold leading-tight tracking-[-0.03em] text-[#082A55] sm:text-5xl">
-            Trusted by Chicago
+            Trusted by ILLINOIS / WISCONSIN / INDIANA Homeowners
             <br className="hidden sm:block" /> Homeowners
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#64748B]">
-            See why homeowners across Chicago choose EBlindstore for custom
+            See why homeowners across ILLINOIS / WISCONSIN / INDIANA choose EBlindstore for custom
             blinds, shades, curtains, drapery, and professional installation.
           </p>
         </div>

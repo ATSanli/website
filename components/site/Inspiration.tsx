@@ -162,7 +162,7 @@ export default function Inspiration() {
 
               <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
                 Explore design ideas for custom blinds, shades, curtains,
-                drapery, and motorized window treatments made for Chicago homes.
+                drapery, and motorized window treatments made for ILLINOIS / WISCONSIN / INDIANA homes.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">

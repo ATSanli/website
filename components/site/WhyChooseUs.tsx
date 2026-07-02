@@ -46,7 +46,7 @@ export default function WhyChooseUs() {
             </h2>
 
             <p className="mt-5 max-w-xl text-base leading-7 text-[#64748B]">
-              We help Chicago homeowners choose, customize, and install the
+              We help ILLINOIS / WISCONSIN / INDIANA homeowners choose, customize, and install the
               perfect blinds, shades, curtains, and motorized window treatments.
             </p>
 

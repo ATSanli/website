@@ -54,7 +54,7 @@ export default function TrustBar() {
 
         {/* Bottom micro trust text */}
         <div className="mx-auto mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#64748B]">
-          <span>Chicago Area Service</span>
+          <span>ILLINOIS / WISCONSIN / INDIANA Area Service</span>
           <span className="hidden h-1 w-1 rounded-full bg-[#C99A3E] sm:block" />
           <span>No Obligation Quote</span>
           <span className="hidden h-1 w-1 rounded-full bg-[#C99A3E] sm:block" />

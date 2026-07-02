@@ -52,7 +52,7 @@ export default function ServiceAreas() {
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#64748B]">
             Professional window treatment consultation, custom measurements, and
-            installation services across Chicago and surrounding suburbs.
+            installation services across ILLINOIS / WISCONSIN / INDIANA and surrounding suburbs.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export default function ServiceAreas() {
                 {/* Top content */}
                 <div>
                   <div className="mb-5 inline-flex rounded-full border border-[#E6E1D8] bg-white/85 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#082A55] shadow-sm backdrop-blur">
-                    Chicago Area Coverage
+                    ILLINOIS / WISCONSIN / INDIANA Area Coverage
                   </div>
 
                   <h3 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#082A55] sm:text-4xl">
@@ -167,7 +167,7 @@ export default function ServiceAreas() {
                 </div>
 
                 <p className="text-sm font-semibold text-[#64748B]">
-                  Chicago & Suburbs
+                  ILLINOIS / WISCONSIN / INDIANA & Suburbs
                 </p>
               </div>
 
@@ -219,7 +219,7 @@ export default function ServiceAreas() {
               </h3>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
-                Our team serves many Chicago neighborhoods and nearby suburbs. Reach
+                Our team serves many ILLINOIS / WISCONSIN / INDIANA neighborhoods and nearby suburbs. Reach
                 out for a free consultation and we’ll help you get started.
               </p>
             </div>

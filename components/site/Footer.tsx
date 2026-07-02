@@ -298,7 +298,7 @@ export default function Footer() {
 
         {/* Center: Copyright */}
         <p className="w-full text-center sm:w-auto">
-          © {currentYear} {siteConfig.businessName || 'EBlindstore Chicago'}.
+          © {currentYear} {siteConfig.businessName || 'EBlindstore ILLINOIS / WISCONSIN / INDIANA'}.
           All rights reserved.
         </p>
 

@@ -4,7 +4,7 @@ const values = [
   {
     title: 'Local Service',
     description:
-      'We serve Chicago and nearby suburbs with personal, in-home consultation and professional installation.',
+      'We serve ILLINOIS / WISCONSIN / INDIANA and nearby suburbs with personal, in-home consultation and professional installation.',
   },
   {
     title: 'Custom-Made Quality',
@@ -46,7 +46,7 @@ export default function AboutUs() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
             <div>
               <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.28em] text-[#C99A3E]">
-                About EBlindstore Chicago
+                About EBlindstore ILLINOIS / WISCONSIN / INDIANA
               </p>
 
               <h1 className="max-w-3xl font-serif text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-white sm:text-5xl lg:text-7xl">
@@ -107,7 +107,7 @@ export default function AboutUs() {
 
             <div className="space-y-5 text-base leading-8 text-[#64748B]">
               <p>
-                At EBlindstore Chicago, we believe window treatments should do
+                At EBlindstore ILLINOIS / WISCONSIN / INDIANAago, we believe window treatments should do
                 more than cover a window. They should improve the way your home
                 feels, functions, and looks every day.
               </p>
@@ -175,7 +175,7 @@ export default function AboutUs() {
           <div className="flex flex-col items-center justify-between gap-6 rounded-[2rem] border border-white/10 bg-white/[0.06] px-6 py-8 text-center shadow-[0_28px_85px_rgba(0,0,0,0.25)] backdrop-blur sm:px-8 lg:flex-row lg:text-left">
             <div>
               <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-                Serving Chicago & Nearby Suburbs
+                Serving ILLINOIS / WISCONSIN / INDIANA & Nearby Suburbs
               </p>
 
               <h2 className="font-serif text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">

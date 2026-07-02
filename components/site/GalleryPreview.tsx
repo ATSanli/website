@@ -74,7 +74,7 @@ export default function GalleryPreview() {
 
             <h2 className="font-serif text-4xl font-bold leading-tight tracking-[-0.03em] text-[#082A55] sm:text-5xl">
               Beautiful Window Treatments
-              <br className="hidden sm:block" /> Installed in Chicago Homes
+              <br className="hidden sm:block" /> Installed in ILLINOIS / WISCONSIN / INDIANA Homes
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#64748B]">

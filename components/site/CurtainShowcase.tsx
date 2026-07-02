@@ -276,7 +276,7 @@ export default function CurtainShowcase() {
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#64748B]">
-              Scroll to explore premium curtain styles selected for elegant Chicago homes.
+              Scroll to explore premium curtain styles selected for elegant ILLINOIS / WISCONSIN / INDIANA homes.
             </p>
           </div>
 
