@@ -78,7 +78,7 @@ export default function Footer() {
           <div>
             <div className="leading-none">
               <img
-                src="/images/EBlindstore-logo.png"
+                src="/images/eblindstore-logo.png"
                 alt="EBlindstore Chicago"
                 className="h-11 w-auto object-contain sm:h-16"
               />
