@@ -10,6 +10,7 @@ import FinalCTA from '@/components/site/FinalCTA';
 import CurtainShowcase from '@/components/site/CurtainShowcase';
 import Installation from '@/components/site/installation';
 import LandingGallery from '@/components/site/LandingGallery';
+import PowerfullComments from '@/components/site/PowerfullComments';
 
 
 export default function Home() {
@@ -24,7 +25,8 @@ export default function Home() {
       {/* Landing Gallery */}
       <LandingGallery />
 
-      
+      {/* Landing three PowerfullComments */}
+      <PowerfullComments />
 
       {/* Final CTA */}
       <FinalCTA />
