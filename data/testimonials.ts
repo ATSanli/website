@@ -13,10 +13,10 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [
   {
     id: 1,
-    name: 'Sylwia P.',
+    name: 'Rachel Zuniga',
     rating: 5,
-    text: 'EBlindstore transformed my living room with beautiful custom curtains. The team was professional, punctual, and paid attention to every detail. Highly recommended!',
-    product: 'Custom Curtains',
+    text: 'I had a great experience. Mesut was extremely helpful and knowledgeable. The installation was quick and professional! Will be using them more in the future.',
+    product: 'Motorization',
   },
   {
     id: 2,
