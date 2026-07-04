@@ -85,12 +85,7 @@ export default async function ProductCategoryPage({
                   </Link>
                 )}
 
-                <Link
-                  href="/admin/catalog"
-                  className="inline-flex rounded-full border border-[#E6E1D8] bg-white px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#082A55] transition hover:border-[#C99A3E] hover:bg-[#FFF8E9]"
-                >
-                  Back to Catalog Admin
-                </Link>
+
               </div>
             </div>
 
