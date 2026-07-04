@@ -5,6 +5,7 @@ import { siteConfig } from '@/lib/config';
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
 
+
 const googleReviewsUrl = 'https://share.google/MW7IOZzkAYFRDyzJ8';
 const instagramUrl =
   'https://www.instagram.com/EBlindstorecom?igsh=NGE5b3gzbjdheWFq';
@@ -30,6 +31,7 @@ const company = [
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
 ];
 
 const socialLinks = [
