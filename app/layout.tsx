@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { siteConfig } from '@/lib/config';
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
@@ -25,6 +26,21 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full scroll-smooth">
       <body className="antialiased flex flex-col min-h-screen bg-background">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-702483236"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-ads-tag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'AW-702483236');
+          `}
+        </Script>
+
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
