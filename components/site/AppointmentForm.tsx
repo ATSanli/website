@@ -132,6 +132,12 @@ export default function AppointmentForm({
         city: payload.city,
       });
 
+      if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-702483236/rNyDCMCDtcscEKSW_M4C',
+        });
+      }
+
       setSubmitted(true);
       reset();
       onSuccess?.();
