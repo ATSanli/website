@@ -141,7 +141,11 @@ export default function AppointmentForm({
       if (typeof gtag === 'function') {
         gtag('event', 'conversion', {
           send_to: 'AW-702483236/rNyDCMCDtcscEKSW_M4C',
+          value: 5.0,
+          currency: 'USD',
         });
+
+        console.log('[Google Ads] Conversion sent:', 'AW-702483236/rNyDCMCDtcscEKSW_M4C');
       }
 
       setSubmitted(true);
