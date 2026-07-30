@@ -9,7 +9,25 @@ import { appointmentFormSchema, AppointmentFormData } from '@/lib/validations';
 import { trackConsultationRequest } from '@/lib/tracking';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
+import Select from '@/components/ui/Select';
+import Textarea from '@/components/ui/Textarea';
 import Card from '@/components/ui/Card';
+
+const appointmentTimes = [
+  { value: 'Morning: 9 AM – 12 PM', label: 'Morning: 9 AM – 12 PM' },
+  { value: 'Afternoon: 12 PM – 3 PM', label: 'Afternoon: 12 PM – 3 PM' },
+  { value: 'Evening: 3 PM – 6 PM', label: 'Evening: 3 PM – 6 PM' },
+  { value: 'Flexible', label: 'Flexible' },
+];
+
+const productInterests = [
+  { value: 'Blinds', label: 'Blinds' },
+  { value: 'Shades', label: 'Shades' },
+  { value: 'Curtains', label: 'Curtains' },
+  { value: 'Drapery', label: 'Drapery' },
+  { value: 'Motorized Blinds', label: 'Motorized Blinds' },
+  { value: 'Not Sure Yet', label: 'Not Sure Yet' },
+];
 
 interface AppointmentFormProps {
   variant?: 'full' | 'mini' | 'hero' | 'compact';
@@ -36,15 +54,15 @@ export default function AppointmentForm({
     resolver: zodResolver(appointmentFormSchema),
     defaultValues: {
       firstName: '',
-      lastName: '-',
+      lastName: '',
       phone: '',
       email: '',
-      streetAddress: 'Not provided',
+      streetAddress: '',
       city: 'Chicago',
       zipCode: '',
       preferredDate: '',
-      preferredTime: 'Flexible',
-      productInterest: 'Not Sure Yet',
+      preferredTime: '',
+      productInterest: '',
       notes: '',
       honeypot: '',
     },
@@ -109,10 +127,10 @@ export default function AppointmentForm({
       const payload: AppointmentFormData = {
         ...data,
         lastName: data.lastName || '-',
-        streetAddress: data.streetAddress || 'Not provided',
+        streetAddress: data.streetAddress || 'Address Not provided',
         city: data.city || 'Chicago',
-        preferredTime: data.preferredTime || 'Flexible',
-        productInterest: data.productInterest || 'Not Sure Yet',
+        preferredTime: data.preferredTime || '',
+        productInterest: data.productInterest || '',
         notes: data.notes || '',
       };
 
@@ -180,6 +198,12 @@ export default function AppointmentForm({
     const inputClass =
       'h-9 w-full rounded-lg border border-[#E6E1D8] bg-white px-3 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10';
 
+    const selectClass =
+      'h-11 w-full rounded-lg border border-[#E6E1D8] bg-white px-3 text-xs font-medium leading-normal text-[#0F172A] outline-none transition focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10';
+
+    const textareaClass =
+      'min-h-[54px] w-full resize-none rounded-lg border border-[#E6E1D8] bg-white px-3 py-2 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#082A55] focus:ring-2 focus:ring-[#082A55]/10';
+
     const errorClass = 'mt-1 text-[10px] leading-none text-red-600';
 
     return (
@@ -200,6 +224,18 @@ export default function AppointmentForm({
 
             {errors.firstName?.message && (
               <p className={errorClass}>{errors.firstName.message}</p>
+            )}
+          </div>
+
+          <div>
+            <input
+              {...register('lastName')}
+              placeholder="Last Name"
+              className={inputClass}
+            />
+
+            {errors.lastName?.message && (
+              <p className={errorClass}>{errors.lastName.message}</p>
             )}
           </div>
 
@@ -242,6 +278,30 @@ export default function AppointmentForm({
           </div>
 
           <div>
+            <input
+              {...register('streetAddress')}
+              placeholder="Street Address"
+              className={inputClass}
+            />
+
+            {errors.streetAddress?.message && (
+              <p className={errorClass}>{errors.streetAddress.message}</p>
+            )}
+          </div>
+
+          <div>
+            <input
+              {...register('city')}
+              placeholder="City"
+              className={inputClass}
+            />
+
+            {errors.city?.message && (
+              <p className={errorClass}>{errors.city.message}</p>
+            )}
+          </div>
+
+          <div>
             <Controller
               name="preferredDate"
               control={control}
@@ -272,6 +332,59 @@ export default function AppointmentForm({
             {errors.preferredDate?.message && (
               <p className={errorClass}>{errors.preferredDate.message}</p>
             )}
+          </div>
+
+          <div>
+            <select
+              {...register('preferredTime')}
+              className={selectClass}
+              defaultValue=""
+            >
+              <option value="" disabled>
+                Preferred Time
+              </option>
+
+              {appointmentTimes.map((time) => (
+                <option key={time.value} value={time.value}>
+                  {time.label}
+                </option>
+              ))}
+            </select>
+
+            {errors.preferredTime?.message && (
+              <p className={errorClass}>{errors.preferredTime.message}</p>
+            )}
+          </div>
+
+          <div>
+            <select
+              {...register('productInterest')}
+              className={selectClass}
+              defaultValue=""
+            >
+              <option value="" disabled>
+                Product Interest
+              </option>
+
+              {productInterests.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+
+            {errors.productInterest?.message && (
+              <p className={errorClass}>{errors.productInterest.message}</p>
+            )}
+          </div>
+
+          <div>
+            <textarea
+              {...register('notes')}
+              placeholder="Notes (optional)"
+              rows={2}
+              className={textareaClass}
+            />
           </div>
         </div>
 
@@ -323,6 +436,13 @@ export default function AppointmentForm({
             error={errors.firstName?.message}
           />
 
+          <Input
+            {...register('lastName')}
+            label="Last Name"
+            placeholder="Doe"
+            error={errors.lastName?.message}
+          />
+
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Input
               {...register('phone')}
@@ -346,6 +466,20 @@ export default function AppointmentForm({
             label="ZIP Code"
             placeholder="60614"
             error={errors.zipCode?.message}
+          />
+
+          <Input
+            {...register('streetAddress')}
+            label="Street Address"
+            placeholder="123 Main Street"
+            error={errors.streetAddress?.message}
+          />
+
+          <Input
+            {...register('city')}
+            label="City / Neighborhood"
+            placeholder="Chicago"
+            error={errors.city?.message}
           />
 
           <div>
@@ -386,6 +520,27 @@ export default function AppointmentForm({
               </p>
             )}
           </div>
+
+          <Select
+            {...register('preferredTime')}
+            label="Preferred Time"
+            options={appointmentTimes}
+            error={errors.preferredTime?.message}
+          />
+
+          <Select
+            {...register('productInterest')}
+            label="What are you interested in?"
+            options={productInterests}
+            error={errors.productInterest?.message}
+          />
+
+          <Textarea
+            {...register('notes')}
+            label="Additional Notes (Optional)"
+            placeholder="Tell us about your project..."
+            rows={4}
+          />
 
           <input
             {...register('honeypot')}
