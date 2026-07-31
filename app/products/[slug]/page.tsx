@@ -70,9 +70,22 @@ export default async function ProductCategoryPage({
               </h1>
 
               {category.description && (
-                <p className="mt-4 max-w-2xl text-base leading-7 text-[#64748B]">
-                  {category.description}
-                </p>
+                <div className="mt-4 max-w-2xl space-y-4 text-base leading-7 text-[#64748B]">
+                  {category.description
+                    .replace(/\s+(?=What|Do|Can|How|Why|Where|Which|Who|When)/g, '\n')
+                    .split('\n')
+                    .map((line, index) => {
+                      const text = line.trim();
+
+                      if (!text) return null;
+
+                      return (
+                        <p key={index}>
+                          {text}
+                        </p>
+                      );
+                    })}
+                </div>
               )}
 
               <div className="mt-6 flex flex-wrap gap-3">
@@ -143,7 +156,7 @@ export default async function ProductCategoryPage({
                   </h3>
 
                   {product.description && (
-                    <p className="mt-3 text-sm leading-6 text-[#64748B]">
+                    <p className="mt-3 whitespace-pre-line text-sm leading-6 text-[#64748B]">
                       {product.description}
                     </p>
                   )}

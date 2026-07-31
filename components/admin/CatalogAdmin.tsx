@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
+import Textarea from '@/components/ui/Textarea';
 
 type ProductCategory = {
   id: string;
@@ -435,7 +436,7 @@ export default function CatalogAdmin() {
               placeholder="Category name"
             />
 
-            <Input
+            <Textarea
               value={categoryForm.description}
               onChange={(event) =>
                 setCategoryForm({
@@ -443,6 +444,7 @@ export default function CatalogAdmin() {
                   description: event.target.value,
                 })
               }
+              rows={4}
               placeholder="Short description"
             />
 

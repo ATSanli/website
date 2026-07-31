@@ -172,7 +172,7 @@ export default async function CatalogCategoryPage({
                   {categoryTitle}
                 </h1>
 
-                <p className="max-w-2xl text-base leading-8 text-[#64748B] md:text-lg">
+                <p className="max-w-2xl whitespace-pre-line text-base leading-8 text-[#64748B] md:text-lg">
                   {categoryDescription ||
                     'Explore premium products selected for this category and request a quote when you are ready.'}
                 </p>
@@ -305,7 +305,9 @@ export default async function CatalogCategoryPage({
                     </h3>
 
                     <p className="mt-2 text-sm leading-7 text-[#64748B]">
-                      {product.description || 'Premium product details will appear here.'}
+                      <span className="whitespace-pre-line">
+                        {product.description || 'Premium product details will appear here.'}
+                      </span>
                     </p>
                   </div>
 

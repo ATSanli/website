@@ -16,9 +16,12 @@ const setraWhatsappUrl = 'https://wa.me/905069843195';
 const FacebookUrl = 'https://www.facebook.com/EBlindstorecom';
 
 const services = [
-  { label: 'Blinds', href: '/blinds' },
-  { label: 'Shades', href: '/shades' },
-  { label: 'Drapery', href: '/drapery' },
+  { label: 'Motorized Shades', href: '/products/motorized-shades-mr3vr9tp' },
+  { label: 'Blackout Solutions', href: '/products/blackout-solutions-mr3zty34' },
+  { label: 'Custom Drapery', href: '/products/custom-drapery-mr3xstue' },
+  { label: 'Dual Shades', href: '/products/dual-shades-mr3z4ihr' },
+  { label: 'Roller Shades', href: '/products/roller-shades-mr40e682' },
+  { label: 'Solar & Screen Shades', href: '/products/solar-and-screen-shades-mr3yeb31' },
   { label: 'Design And Installation', href: '/contact' },
 ];
 

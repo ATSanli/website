@@ -208,7 +208,7 @@ export default function ProductsPage() {
                   </div>
 
                   <div className="p-6">
-                    <p className="min-h-[72px] text-sm leading-6 text-[#64748B]">
+                    <p className="min-h-[72px] whitespace-pre-line text-sm leading-6 text-[#64748B]">
                       {category.description ||
                         'Explore custom window treatment options designed for your home.'}
                     </p>
