@@ -214,7 +214,7 @@ export default function AppointmentForm({
           </div>
         )}
 
-        <div className="space-y-2.5">
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
           <div>
             <input
               {...register('firstName')}
@@ -225,6 +225,7 @@ export default function AppointmentForm({
             {errors.firstName?.message && (
               <p className={errorClass}>{errors.firstName.message}</p>
             )}
+
           </div>
 
           <div>
