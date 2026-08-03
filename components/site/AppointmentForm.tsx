@@ -14,7 +14,6 @@ import Textarea from '@/components/ui/Textarea';
 import Card from '@/components/ui/Card';
 
 const appointmentTimes = [
-  { value: 'Preferred time', label: 'Preferred time' },
   { value: 'Morning: 9 AM – 12 PM', label: 'Morning: 9 AM – 12 PM' },
   { value: 'Afternoon: 12 PM – 3 PM', label: 'Afternoon: 12 PM – 3 PM' },
   { value: 'Evening: 3 PM – 6 PM', label: 'Evening: 3 PM – 6 PM' },
@@ -22,7 +21,6 @@ const appointmentTimes = [
 ];
 
 const productInterests = [
-  { value: 'Product Interests', label: 'Product Interests' },
   { value: 'Blinds', label: 'Blinds' },
   { value: 'Shades', label: 'Shades' },
   { value: 'Curtains', label: 'Curtains' },
@@ -63,11 +61,11 @@ export default function AppointmentForm({
       city: '',
       zipCode: '',
       preferredDate: '',
-      preferredTime: 'Preferred time',
-      productInterest: 'Product Interests',
+      preferredTime: '',
+      productInterest: '',
       notes: '',
       honeypot: '',
-    },
+    } as unknown as AppointmentFormData,
   });
 
   const isCompact =
@@ -130,7 +128,7 @@ export default function AppointmentForm({
         ...data,
         lastName: data.lastName || '',
         streetAddress: data.streetAddress || '',
-        city: data.city || 'Chicago',
+        city: data.city || '',
         preferredTime: data.preferredTime || '',
         productInterest: data.productInterest || '',
         notes: data.notes || '',
