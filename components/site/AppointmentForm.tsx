@@ -14,6 +14,7 @@ import Textarea from '@/components/ui/Textarea';
 import Card from '@/components/ui/Card';
 
 const appointmentTimes = [
+  { value: 'Preferred time', label: 'Preferred time' },
   { value: 'Morning: 9 AM – 12 PM', label: 'Morning: 9 AM – 12 PM' },
   { value: 'Afternoon: 12 PM – 3 PM', label: 'Afternoon: 12 PM – 3 PM' },
   { value: 'Evening: 3 PM – 6 PM', label: 'Evening: 3 PM – 6 PM' },
@@ -21,6 +22,7 @@ const appointmentTimes = [
 ];
 
 const productInterests = [
+  { value: 'Product Interests', label: 'Product Interests' },
   { value: 'Blinds', label: 'Blinds' },
   { value: 'Shades', label: 'Shades' },
   { value: 'Curtains', label: 'Curtains' },
@@ -54,15 +56,15 @@ export default function AppointmentForm({
     resolver: zodResolver(appointmentFormSchema),
     defaultValues: {
       firstName: '',
-      lastName: '-',
+      lastName: '',
       phone: '',
       email: '',
-      streetAddress: 'Not provided',
-      city: 'Chicago',
+      streetAddress: '',
+      city: '',
       zipCode: '',
       preferredDate: '',
-      preferredTime: 'Flexible',
-      productInterest: 'Not Sure Yet',
+      preferredTime: 'Preferred time',
+      productInterest: 'Product Interests',
       notes: '',
       honeypot: '',
     },
@@ -126,8 +128,8 @@ export default function AppointmentForm({
     try {
       const payload: AppointmentFormData = {
         ...data,
-        lastName: data.lastName || '-',
-        streetAddress: data.streetAddress || 'Address Not provided',
+        lastName: data.lastName || '',
+        streetAddress: data.streetAddress || '',
         city: data.city || 'Chicago',
         preferredTime: data.preferredTime || '',
         productInterest: data.productInterest || '',
