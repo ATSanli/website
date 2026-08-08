@@ -438,10 +438,11 @@ export default function BlogPage() {
 
                 <div className="space-y-3">
                   {[
-                    { label: 'Blinds', href: '/blinds' },
-                    { label: 'Shades', href: '/shades' },
-
-                    { label: 'Drapery', href: '/drapery' },
+                    
+                    { label: 'Blackout Solutions', href: '/products/blackout-solutions-mr3zty34' },
+                    { label: 'Motorized Shades', href: '/products/motorized-shades-mr3vr9tp' },
+                    { label: 'Roller Shades', href: '/products/roller-shades-mr40e682' },
+                    { label: 'Custom Drapery', href: '/products/custom-drapery-mr3xstue' },
 
                   ].map((item) => (
                     <Link

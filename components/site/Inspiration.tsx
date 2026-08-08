@@ -408,7 +408,7 @@ export default function Inspiration() {
             </div>
 
             <a
-              href="/#appointment"
+              href="#appointment"
               className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#C99A3E] px-7 py-4 text-sm font-extrabold uppercase tracking-[0.12em] text-white shadow-[0_18px_45px_rgba(201,154,62,0.25)] transition hover:bg-white hover:text-[#082A55]"
             >
               Book Free Consultation →

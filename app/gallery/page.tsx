@@ -40,8 +40,10 @@ export default async function GalleryPage() {
 
   return (
     <main className="min-h-screen bg-[#F7F2EA] pt-28">
+      
       {/* Hero */}
       <section className="container-max pb-10">
+        
         <div className="relative overflow-hidden rounded-[2.2rem] border border-[#E6E1D8] bg-[#041B38] shadow-[0_30px_90px_rgba(4,27,56,0.18)]">
           <div className="absolute inset-0">
             <Image
@@ -78,10 +80,10 @@ export default async function GalleryPage() {
               </a>
 
               <a
-                href="#appointment"
-                className="inline-flex rounded-full border border-white/25 bg-white/10 px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur transition hover:bg-white hover:text-[#082A55]"
-              >
-                Book Free Consultation
+                  href="/#appointment"
+                  className="inline-flex rounded-full border border-white/25 bg-white/10 px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur transition hover:bg-white hover:text-[#082A55]"
+                >
+                  Book Free Consultation
               </a>
             </div>
           </div>
@@ -89,7 +91,7 @@ export default async function GalleryPage() {
       </section>
 
       {/* Gallery Grid */}
-      <section id="gallery-grid" className="container-max pb-16">
+      <section id="gallery-grid" className="container-max pb-16 " >
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">

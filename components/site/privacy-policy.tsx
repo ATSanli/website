@@ -162,7 +162,7 @@ export default function PrivacyPolicy() {
               </p>
 
               <div className="mt-4 space-y-2 text-sm font-semibold text-[#082A55]">
-                <p>EBlind Store</p>
+                <p>EBlindstore</p>
                 <p>Phone: +1 312 998 9594</p>
                 <p>Email: info@eblindstore.com</p>
                 <p>Website: eblindstore.com</p>
