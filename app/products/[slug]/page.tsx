@@ -61,6 +61,7 @@ export default async function ProductCategoryPage({
         <div className="mb-10 overflow-hidden rounded-[2rem] border border-[#E6E1D8] bg-white shadow-[0_24px_70px_rgba(4,27,56,0.10)]">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px]">
             <div className="p-7 md:p-10">
+
               <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
                 Product Category
               </p>
@@ -85,8 +86,20 @@ export default async function ProductCategoryPage({
                         </p>
                       );
                     })}
+                  <a
+                    href="#appointment"
+                    className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#C99A3E] px-7 py-4 text-sm font-extrabold uppercase tracking-[0.12em] text-white shadow-[0_18px_45px_rgba(201,154,62,0.25)] transition hover:bg-white hover:text-[#082A55]"
+                  >
+                    Book Free Consultation →
+                  </a>
+                    
                 </div>
-              )}
+
+                
+              )
+              
+              }
+              
 
               <div className="mt-6 flex flex-wrap gap-3">
                 {category.targetPage && (
@@ -123,6 +136,7 @@ export default async function ProductCategoryPage({
             <h2 className="mt-2 font-serif text-3xl font-bold tracking-[-0.03em] text-[#082A55]">
               {category.name} Collection
             </h2>
+
           </div>
 
           <p className="text-sm font-semibold text-[#64748B]">
@@ -130,6 +144,8 @@ export default async function ProductCategoryPage({
             {category.products.length === 1 ? '' : 's'}
           </p>
         </div>
+
+
 
         {category.products.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -186,6 +202,8 @@ export default async function ProductCategoryPage({
             </Link>
           </div>
         )}
+
+        
       </section>
     </main>
   );
