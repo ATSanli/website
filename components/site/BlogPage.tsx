@@ -304,7 +304,7 @@ export default function BlogPage() {
 
                 <div className="absolute bottom-6 left-6 right-6">
                   <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C99A3E]">
-                    EBlindstore Guide
+                    Eblindstore Guide
                   </p>
 
                   <h2 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
@@ -440,6 +440,8 @@ export default function BlogPage() {
                   {[
                     
                     { label: 'Blackout Solutions', href: '/products/blackout-solutions-mr3zty34' },
+                    { label: 'Dual Shades', href: '/products/dual-shades-mr3z4ihr' },
+                    { label: 'Solar & Screen Shades', href: 'products/solar-and-screen-shades-mr3yeb31' },
                     { label: 'Motorized Shades', href: '/products/motorized-shades-mr3vr9tp' },
                     { label: 'Roller Shades', href: '/products/roller-shades-mr40e682' },
                     { label: 'Custom Drapery', href: '/products/custom-drapery-mr3xstue' },
