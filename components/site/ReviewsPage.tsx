@@ -81,7 +81,7 @@ const reviews: ReviewItem[] = [
     source: 'Thumbtack',
     rating: '5/5',
     date: 'May 10, 2026',
-    text: 'Mesut at EBlindstore was excellent to work with. He provided blind installation services for a sun porch, office, living room and kitchen. His measurements and installation were flawless. I’m so happy with the blinds I chose as Mesut knew exactly what I was looking for. I highly recommend him and his company for windows treatment services!',
+    text: 'Mesut at Eblindstore was excellent to work with. He provided blind installation services for a sun porch, office, living room and kitchen. His measurements and installation were flawless. I’m so happy with the blinds I chose as Mesut knew exactly what I was looking for. I highly recommend him and his company for windows treatment services!',
     reply: {
       date: 'May 10, 2026',
       text: 'Thank you so much for your kind words! It was a pleasure working with you, and I’m really glad you’re happy with the results. Enjoy your new blinds!',
@@ -114,7 +114,7 @@ const reviews: ReviewItem[] = [
     source: 'Thumbtack',
     rating: '5/5',
     date: 'Apr 20, 2025',
-    text: 'Very pleased with our shades and drapes from EBlindstore. Mesut was very responsive from the initial contact for consultation. Very patient, thorough and answered all questions and assisted with directing us to the best look based on what I shared I was looking for. Even came out a second time to show us more samples to assist with our decision. Would highly recommend working with him. We appreciated that he was honest and truly guided us based on our needs and wishes and wasn’t trying to upsell and add in any unnecessary extras. Appreciated his service and would use him again.',
+    text: 'Very pleased with our shades and drapes from Eblindstore. Mesut was very responsive from the initial contact for consultation. Very patient, thorough and answered all questions and assisted with directing us to the best look based on what I shared I was looking for. Even came out a second time to show us more samples to assist with our decision. Would highly recommend working with him. We appreciated that he was honest and truly guided us based on our needs and wishes and wasn’t trying to upsell and add in any unnecessary extras. Appreciated his service and would use him again.',
     reply: {
       date: 'Apr 26, 2025',
       text: 'Thank you so much for your kind words! It was a pleasure helping you create the perfect look. I’m always here if you need anything in the future!',
@@ -295,7 +295,7 @@ export default function ReviewsPage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
-              Real feedback from customers who chose EBlindstore for custom
+              Real feedback from customers who chose Eblindstore for custom
               blinds, shades, curtains, drapery, and motorized window treatments.
             </p>
 

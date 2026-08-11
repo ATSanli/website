@@ -8,12 +8,12 @@ import { FcGoogle } from 'react-icons/fc';
 
 const googleReviewsUrl = 'https://share.google/MW7IOZzkAYFRDyzJ8';
 const instagramUrl =
-  'https://www.instagram.com/EBlindstorecom?igsh=NGE5b3gzbjdheWFq';
+  'https://www.instagram.com/Eblindstorecom?igsh=NGE5b3gzbjdheWFq';
 
 const businessPhone = '+13129989594';
 const businessWhatsappUrl = 'https://wa.me/13129989594';
 const setraWhatsappUrl = 'https://wa.me/905069843195';
-const FacebookUrl = 'https://www.facebook.com/EBlindstorecom';
+const FacebookUrl = 'https://www.facebook.com/Eblindstorecom';
 
 const services = [
   { label: 'Motorized Shades', href: '/products/motorized-shades-mr3vr9tp' },
@@ -83,8 +83,8 @@ export default function Footer() {
           <div>
             <div className="leading-none">
               <img
-                src="/images/eblindstore-logo.png"
-                alt="EBlindstore Chicago"
+                src="/images/Eblindstore-logo.png"
+                alt="Eblindstore Chicago"
                 className="h-11 w-auto object-contain sm:h-16"
               />
             </div>
@@ -303,7 +303,7 @@ export default function Footer() {
 
         {/* Center: Copyright */}
         <p className="w-full text-center sm:w-auto">
-          © {currentYear} {siteConfig.businessName || 'EBlindstore ILLINOIS / WISCONSIN / INDIANA'}.
+          © {currentYear} {siteConfig.businessName || 'Eblindstore ILLINOIS / WISCONSIN / INDIANA'}.
           All rights reserved.
         </p>
 

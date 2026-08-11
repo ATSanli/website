@@ -15,7 +15,7 @@ export default function PrivacyPolicy() {
             </h1>
 
             <p className="mt-4 max-w-3xl text-sm leading-7 text-white/75">
-              This Privacy Policy explains how EBlind Store collects, uses, and
+              This Privacy Policy explains how Eblindstore collects, uses, and
               protects information submitted through our website.
             </p>
 
@@ -162,7 +162,7 @@ export default function PrivacyPolicy() {
               </p>
 
               <div className="mt-4 space-y-2 text-sm font-semibold text-[#082A55]">
-                <p>EBlindstore</p>
+                <p>Eblindstore</p>
                 <p>Phone: +1 312 998 9594</p>
                 <p>Email: info@eblindstore.com</p>
                 <p>Website: eblindstore.com</p>

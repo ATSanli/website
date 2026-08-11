@@ -117,7 +117,7 @@ export default function Hero() {
             motorized shades
             whether you're at home or not.
             <br /><br />
-            At work and realize you forgot to close your bshades for the day?
+            At work and realize you forgot to close your shades for the day?
             Not a problem when your window coverings are connected to a smart home control system!
             </p>
 
