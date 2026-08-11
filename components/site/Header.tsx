@@ -201,7 +201,7 @@ export default function Header() {
           >
             <div className="leading-none">
               <img
-                src="/images/Eblindstore-logo.png"
+                src="/images/eblindstore-logo.png"
                 alt="Eblindstore Chicago"
                 className="h-11 w-auto object-contain sm:h-15"
               />
